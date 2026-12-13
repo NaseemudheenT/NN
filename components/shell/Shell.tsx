@@ -70,7 +70,7 @@ export function Shell({
           <main id="main" data-immersive={immersive || undefined}>{children}</main>
 
           {!immersive ? footer : null}
-          {!immersive ? <FloatingPanel /> : null}
+          <FloatingPanel />
           <SearchPalette catalogue={catalogue} />
           <StylistChat catalogue={catalogue} />
           <BagDrawer catalogue={catalogue} />
