@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight, Bag, Check, ChevronRight, Command, Minus, Plus, Search, Settings2, Shirt, ShoppingBag, Sparkles, X } from "lucide-react";
+import { ArrowUpRight, Bag, ChevronRight, Command, Minus, Plus, Search, Settings2, Shirt, ShoppingBag, Sparkles, X } from "lucide-react";
 import { useBag } from "@/lib/bag/BagProvider";
 import type { Product } from "@/lib/catalog/types";
 
@@ -11,7 +11,7 @@ const money = (minor: number) =>
   new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 }).format(minor / 100);
 
 export function ExperienceChrome({ catalogue }: { catalogue: Product[] }) {
-  const { lines, count, openBag, setQuantity, remove } = useBag();
+  const { lines, count, setQuantity, remove } = useBag();
   const [centreOpen, setCentreOpen] = useState(false);
   const [bagOpen, setBagOpen] = useState(false);
   const [search, setSearch] = useState("");
@@ -48,7 +48,7 @@ export function ExperienceChrome({ catalogue }: { catalogue: Product[] }) {
               <div className="nn-control-island"><span className="nn-control-island__dot" /><span><b>THE HOUSE IS OPEN</b><small>Collection 001 · The Foundations</small></span><span className="nn-control-island__nn">NN</span></div>
               <div className="nn-control-centre__section"><p className="nn-eyebrow">DISCOVER</p><div className="nn-control-links"><Link href="/collection" onClick={() => setCentreOpen(false)}><Shirt size={17} /><span>Collection<small>Explore the foundations</small></span><ArrowUpRight size={15} /></Link><Link href="/trial-room" onClick={() => setCentreOpen(false)}><Sparkles size={17} /><span>Fitting room<small>Find your measure</small></span><ArrowUpRight size={15} /></Link><Link href="/atelier" onClick={() => setCentreOpen(false)}><Settings2 size={17} /><span>The atelier<small>Our approach and services</small></span><ArrowUpRight size={15} /></Link></div></div>
               <div className="nn-control-centre__section"><p className="nn-eyebrow">QUICK FIND</p><label className="nn-control-search"><Search size={16} /><input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search the collection" /><kbd>⌘ K</kbd></label>{search && <div className="nn-control-results">{results.length ? results.map((product) => <Link key={product.handle} href={"/product/" + product.handle} onClick={() => setCentreOpen(false)}><span>{product.name}</span><small>{product.colour}</small><ArrowUpRight size={14} /></Link>) : <p>No matching pieces.</p>}</div>}</div>
-              <div className="nn-control-centre__section"><p className="nn-eyebrow">ATMOSPHERE</p><div className="nn-control-toggle"><span><b>Quiet interface</b><small>Reduce decorative motion</small></span><button aria-pressed={quiet} className={quiet ? "is-on" : ""} onClick={() => { setQuiet(!quiet); document.documentElement.dataset.quiet = String(!quiet); }}><i /></button></div><div className="nn-control-toggle"><span><b>Room atmosphere</b><small>Allow ambient transitions</small></span><button aria-pressed={roomTone} className={roomTone ? "is-on" : ""} onClick={() => setRoomTone(!roomTone)}><i /></button></div></div>
+              <div className="nn-control-centre__section"><p className="nn-eyebrow">ATMOSPHERE</p><div className="nn-control-toggle"><span><b>Quiet interface</b><small>Reduce decorative motion</small></span><button aria-pressed={quiet} className={quiet ? "is-on" : ""} onClick={() => { setQuiet(!quiet); document.documentElement.dataset.quiet = String(!quiet); }}><i /></button></div><div className="nn-control-toggle"><span><b>Room atmosphere</b><small>Allow ambient transitions</small></span><button aria-pressed={roomTone} className={roomTone ? "is-on" : ""} onClick={() => { setRoomTone(!roomTone); document.documentElement.dataset.roomTone = String(!roomTone); }}><i /></button></div></div>
               <div className="nn-control-centre__bottom"><span>CRAFTED FOR WHAT COMES NEXT</span><span>VER. 001</span></div>
             </motion.aside>
           </motion.div>
