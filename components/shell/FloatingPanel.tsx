@@ -12,7 +12,7 @@ import { useEscape, useFocusTrap, useLockScroll } from "@/lib/ui/overlay";
 import {
   SlidersHorizontal, X, Search, ShoppingBag, Sparkles, Volume2, VolumeX,
   Sun, Moon, House, Shirt, Users, Ruler, UserRound, Truck, ShieldCheck,
-  ArrowUpRight, Menu, CircleHelp, Accessibility, ScanEye,
+  ArrowUpRight, CircleHelp, Accessibility,
 } from "lucide-react";
 
 const destinations = [
