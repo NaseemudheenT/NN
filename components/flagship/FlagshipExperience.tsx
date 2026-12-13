@@ -17,14 +17,13 @@ function Walkthrough() {
   const ref = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
-  const p0 = useTransform(scrollYProgress, [0, .12, .2], [1, 1, 0]);
-  const p1 = useTransform(scrollYProgress, [.12, .2, .38, .46], [0, 1, 1, 0]);
-  const p2 = useTransform(scrollYProgress, [.38, .46, .62, .7], [0, 1, 1, 0]);
-  const p3 = useTransform(scrollYProgress, [.62, .7, .82, .9], [0, 1, 1, 0]);
-  const p4 = useTransform(scrollYProgress, [.82, .9, 1], [0, 1, 1]);
-  const opacities = [p0, p1, p2, p3, p4];
+  const ranges = [
+    [0, .08, .14], [.08, .14, .26, .32], [.26, .32, .44, .5],
+    [.44, .5, .62, .68], [.62, .68, .8, .86], [.8, .86, .94, .97], [.94, .97, 1],
+  ];
+  const opacities = ranges.map((range) => useTransform(scrollYProgress, range, range.length === 3 ? [0, 1, 1] : [0, 1, 1, 0]));
   useMotionValueEvent(scrollYProgress, "change", (v) => {
-    const index = v < .2 ? 0 : v < .46 ? 1 : v < .7 ? 2 : v < .9 ? 3 : 4;
+    const index = v < .14 ? 0 : v < .32 ? 1 : v < .5 ? 2 : v < .68 ? 3 : v < .86 ? 4 : v < .97 ? 5 : 6;
     setActive(index);
   });
   return (
