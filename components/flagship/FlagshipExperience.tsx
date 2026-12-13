@@ -4,7 +4,6 @@ import { useMemo, useRef, useState } from "react";
 import { motion, useMotionValueEvent, useScroll, useTransform } from "framer-motion";
 import type { Product } from "@/lib/catalog/types";
 import { ProductCard } from "@/components/shop/ProductCard";
-import { formatMinor } from "@/lib/money";
 
 const journey = [
   { id: "arrival", eyebrow: "THE HOUSE · ARRIVAL", title: "A quieter kind\nof arrival.", copy: "Welcome to NERO NOREN. A considered world of modern menswear, shaped around the pieces you return to.", action: "Enter the house", href: "#walkthrough", image: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=2400&q=92", position: "center 52%" },
@@ -55,7 +54,7 @@ export function FlagshipExperience({ products }: { products: Product[] }) {
   const [menu, setMenu] = useState(false);
   const featured = useMemo(() => products.slice(0, 4), [products]);
   return (
-    <div className="nn-flagship">
+    <div className="nn-flagship" id="top">
       <header className="nn-header">
         <a className="nn-wordmark" href="/" aria-label="NERO NOREN home">NERO <span>NOREN</span></a>
         <nav className={menu ? "nn-nav is-open" : "nn-nav"} aria-label="Main navigation">
