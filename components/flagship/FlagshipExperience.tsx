@@ -2,17 +2,18 @@
 
 import { useMemo, useRef, useState } from "react";
 import { motion, useMotionValueEvent, useScroll, useTransform } from "framer-motion";
+import { ArrowDown, ArrowUpRight, Menu as MenuIcon, X, ShoppingBag, Sparkles } from "lucide-react";
 import type { Product } from "@/lib/catalog/types";
 import { ProductCard } from "@/components/shop/ProductCard";
 
 const journey = [
-  { id: "arrival", eyebrow: "THE HOUSE · ARRIVAL", title: "A quieter kind\nof arrival.", copy: "Welcome to NERO NOREN. A considered world of modern menswear, shaped around the pieces you return to.", action: "Enter the house", href: "#walkthrough", image: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=2400&q=92", position: "center 52%" },
-  { id: "hall", eyebrow: "THE HOUSE · RECEPTION", title: "Space to\nslow down.", copy: "Warm stone, natural light and room to discover. Begin with the collection that makes everyday dressing feel considered.", action: "Explore the collections", href: "#collections", image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=2400&q=90", position: "center 48%" },
-  { id: "shirts", eyebrow: "ROOM 01 · SHIRTING", title: "The art of\nthe everyday.", copy: "Oxford, poplin and considered stripes. Essential shirts with the right balance of structure and ease.", action: "Shop shirts", href: "/collection?category=shirts", image: "https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=2400&q=90", position: "center 40%" },
-  { id: "trousers", eyebrow: "ROOM 02 · TROUSER ROOM", title: "A better\nfoundation.", copy: "Clean lines, thoughtful proportions and colours designed to work with the rest of your wardrobe.", action: "Shop trousers", href: "/collection?category=trousers", image: "https://images.unsplash.com/photo-1511174511562-5f7f18b874f8?auto=format&fit=crop&w=2400&q=90", position: "center 45%" },
-  { id: "boys", eyebrow: "ROOM 03 · BOYS", title: "Good taste\nhas no age.", copy: "A considered start for the next generation. The same attention to detail, made for growing days.", action: "Discover boys", href: "/collection?category=boys", image: "https://images.unsplash.com/photo-1519238263530-99a5a2b6f7e4?auto=format&fit=crop&w=2400&q=90", position: "center 42%" },
-  { id: "fitting", eyebrow: "THE HOUSE · FITTING ROOM", title: "Find the\nright fit.", copy: "Take your time. Explore fit notes, measurements and size guidance before making a piece your own.", action: "Enter the trial room", href: "/trial-room", image: "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=2400&q=90", position: "center 48%" },
-  { id: "billing", eyebrow: "THE HOUSE · PRIVATE CHECKOUT", title: "A considered\nfinal detail.", copy: "Your selected pieces, a clear order summary and a secure checkout. No rush, no surprises.", action: "View your bag", href: "/bag", image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=2400&q=90", position: "center 60%" },
+  { id: "arrival", number: "00", label: "Arrival", eyebrow: "THE HOUSE · ARRIVAL", title: "A quieter kind\nof arrival.", copy: "Welcome to NERO NOREN. A considered world of modern menswear, shaped around the pieces you return to.", action: "Enter the house", href: "#walkthrough", image: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=2400&q=92", position: "center 52%" },
+  { id: "hall", number: "01", label: "The Hall", eyebrow: "THE HOUSE · RECEPTION", title: "Space to\nslow down.", copy: "Warm stone, natural light and room to discover. Begin with the collection that makes everyday dressing feel considered.", action: "Explore the collections", href: "#collections", image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=2400&q=90", position: "center 48%" },
+  { id: "shirts", number: "02", label: "Shirting", eyebrow: "ROOM 01 · SHIRTING", title: "The art of\nthe everyday.", copy: "Oxford, poplin and considered stripes. Essential shirts with the right balance of structure and ease.", action: "Shop shirts", href: "/collection?category=shirts", image: "https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=2400&q=90", position: "center 40%" },
+  { id: "trousers", number: "03", label: "Trousers", eyebrow: "ROOM 02 · TROUSER ROOM", title: "A better\nfoundation.", copy: "Clean lines, thoughtful proportions and colours designed to work with the rest of your wardrobe.", action: "Shop trousers", href: "/collection?category=trousers", image: "https://images.unsplash.com/photo-1511174511562-5f7f18b874f8?auto=format&fit=crop&w=2400&q=90", position: "center 45%" },
+  { id: "boys", number: "04", label: "Boys", eyebrow: "ROOM 03 · BOYS", title: "Good taste\nhas no age.", copy: "A considered start for the next generation. The same attention to detail, made for growing days.", action: "Discover boys", href: "/collection?category=boys", image: "https://images.unsplash.com/photo-1519238263530-99a5a2b6f7e4?auto=format&fit=crop&w=2400&q=90", position: "center 42%" },
+  { id: "fitting", number: "05", label: "Fitting", eyebrow: "THE HOUSE · FITTING ROOM", title: "Find the\nright fit.", copy: "Take your time. Explore fit notes, measurements and size guidance before making a piece your own.", action: "Enter the trial room", href: "/trial-room", image: "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=2400&q=90", position: "center 48%" },
+  { id: "billing", number: "06", label: "Private checkout", eyebrow: "THE HOUSE · PRIVATE CHECKOUT", title: "A considered\nfinal detail.", copy: "Your selected pieces, a clear order summary and a secure checkout. No rush, no surprises.", action: "View your bag", href: "/bag", image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=2400&q=90", position: "center 60%" },
 ];
 
 function Walkthrough() {
@@ -31,6 +32,11 @@ function Walkthrough() {
     const index = v < .14 ? 0 : v < .32 ? 1 : v < .5 ? 2 : v < .68 ? 3 : v < .86 ? 4 : v < .97 ? 5 : 6;
     setActive(index);
   });
+  const goTo = (index: number) => {
+    if (!ref.current) return;
+    const top = ref.current.getBoundingClientRect().top + window.scrollY + window.innerHeight * index;
+    window.scrollTo({ top, behavior: "smooth" });
+  };
   return (
     <div className="nn-walk" id="walkthrough" ref={ref}>
       <div className="nn-walk__stage">
@@ -43,8 +49,9 @@ function Walkthrough() {
           <motion.p className="nn-kicker" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .55 }}>{journey[active].eyebrow}</motion.p>
           <motion.h2 initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .7, delay: .06 }}>{journey[active].title.split("\n").map((line) => <span key={line}>{line}</span>)}</motion.h2>
           <motion.p className="nn-walk__description" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .6, delay: .14 }}>{journey[active].copy}</motion.p>
-          <motion.a className="nn-outline-link" href={journey[active].href} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: .22 }}>{journey[active].action}<span>↗</span></motion.a>
+          <motion.a className="nn-glass-cta" href={journey[active].href} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: .22 }}>{journey[active].action}<ArrowUpRight size={15}/></motion.a>
         </div>
+        <nav className="nn-room-rail" aria-label="Jump to showroom room"><span className="nn-room-rail__label">THE HOUSE</span>{journey.map((scene, i) => <button key={scene.id} type="button" className={active === i ? "is-active" : ""} onClick={() => goTo(i)} aria-label={"Go to " + scene.label} aria-current={active === i ? "step" : undefined}><span>{scene.number}</span><b>{scene.label}</b></button>)}</nav>
         <div className="nn-walk__bottom"><span>SCROLL TO MOVE THROUGH THE HOUSE</span><span>0{active + 1} / 07</span><div className="nn-walk__progress"><i style={{ width: ((active + 1) / 7 * 100) + "%" }} /></div></div>
       </div>
       <div className="nn-walk__steps" aria-label="Showroom journey">
@@ -64,13 +71,13 @@ export function FlagshipExperience({ products }: { products: Product[] }) {
         <nav className={menu ? "nn-nav is-open" : "nn-nav"} aria-label="Main navigation">
           <a href="#collections" onClick={() => setMenu(false)}>Collections</a><a href="#house" onClick={() => setMenu(false)}>The House</a><a href="#standard" onClick={() => setMenu(false)}>Our Standard</a>
         </nav>
-        <div className="nn-header__actions"><a href="/account">Account</a><a href="/bag">Bag <span>↗</span></a><button onClick={() => setMenu(!menu)} aria-label="Toggle navigation">{menu ? "Close" : "Menu"}</button></div>
+        <div className="nn-header__actions"><a href="/account">Account</a><a href="/bag"><ShoppingBag size={14}/> Bag</a><button onClick={() => setMenu(!menu)} aria-label="Toggle navigation">{menu ? <X size={18}/> : <MenuIcon size={18}/>}</button></div>
       </header>
 
       <section className="nn-opening">
         <div className="nn-opening__image" />
         <div className="nn-opening__veil" />
-        <div className="nn-opening__copy"><p className="nn-kicker">NERO NOREN · COLLECTION 001</p><h1>Timeless style.<br/><em>Made personal.</em></h1><p>A considered wardrobe for the way you live.<br/>Discover the pieces that stay with you.</p><a href="#walkthrough" className="nn-opening__enter">Begin your visit <span>↓</span></a></div>
+        <div className="nn-opening__copy"><p className="nn-kicker">NERO NOREN · COLLECTION 001</p><h1>Timeless style.<br/><em>Made personal.</em></h1><p>A considered wardrobe for the way you live.<br/>Discover the pieces that stay with you.</p><a href="#walkthrough" className="nn-opening__enter">Begin your visit <ArrowDown size={14}/></a><div className="nn-opening__stamp"><Sparkles size={13}/><span>THE NEW HOUSE<br/><b>EST. 2026</b></span></div></div>
         <div className="nn-opening__foot"><span>THE FOUNDATIONS</span><span>MEN · BOYS</span><span>MADE TO REMAIN</span></div>
       </section>
 
@@ -93,7 +100,7 @@ export function FlagshipExperience({ products }: { products: Product[] }) {
 
       <section className="nn-standard" id="standard">
         <div className="nn-standard__image" />
-        <div className="nn-standard__copy"><p className="nn-kicker">THE NERO NOREN STANDARD</p><h2>Not more.<br/><em>More meaningful.</em></h2><p>We believe the most meaningful wardrobe is not the largest. It is the one where every piece earns its place — through thoughtful proportion, enduring materials and the confidence of simplicity.</p><a href="/about" className="nn-outline-link nn-outline-link--dark">Discover our philosophy <span>↗</span></a></div>
+        <div className="nn-standard__copy"><p className="nn-kicker">THE NERO NOREN STANDARD</p><h2>Not more.<br/><em>More meaningful.</em></h2><p>We believe the most meaningful wardrobe is not the largest. It is the one where every piece earns its place — through thoughtful proportion, enduring materials and the confidence of simplicity.</p><a href="/about" className="nn-glass-cta nn-glass-cta--dark">Discover our philosophy <span>↗</span></a></div>
       </section>
 
       <footer className="nn-footer" id="house"><div className="nn-footer__top"><a className="nn-wordmark" href="/">NERO <span>NOREN</span></a><p>MORE THAN CLOTHING. A LIFESTYLE.</p><a href="#top">BACK TO TOP ↑</a></div><div className="nn-footer__links"><a href="/contact">Contact</a><a href="/delivery">Delivery & returns</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div><small>© {new Date().getFullYear()} NERO NOREN. ALL RIGHTS RESERVED.</small></footer>
