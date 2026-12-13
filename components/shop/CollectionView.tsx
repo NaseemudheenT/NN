@@ -51,9 +51,9 @@ export function CollectionView({
       { id: "all", label: "Everything", count: products.length },
       { id: "shirts", label: "Shirts", count: products.filter((p) => p.type === "shirt").length },
       { id: "trousers", label: "Trousers", count: products.filter((p) => p.type === "trouser").length },
-      { id: "boys", label: "Boys", count: 0 },
     ];
     const soon = [
+      { id: "boys", label: "Boys", count: 0 },
       { id: "outerwear", label: "Outerwear", count: 0 },
       { id: "loafers", label: "Loafers", count: 0 },
       { id: "accessories", label: "Accessories", count: 0 },
