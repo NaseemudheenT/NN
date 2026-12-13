@@ -15,8 +15,8 @@
    the panel instead of the viewport — which collapsed this entire stage to
    zero height once already. On an immersive route the transition is a fade
    and nothing else. */
-body:has(main[data-immersive]) { padding-bottom: 0; overflow: hidden; }
-main[data-immersive] { display: block; height: 100svh; }
+body:has(main[data-immersive]) { padding-bottom: 0; overflow-x: hidden; overflow-y: auto; }
+main[data-immersive] { display: block; height: auto; min-height: 100svh; }
 main[data-immersive] > .nn-page-enter {
   height: 100%;
   transform: none;

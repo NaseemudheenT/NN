@@ -53,6 +53,7 @@ export function CollectionView({
       { id: "trousers", label: "Trousers", count: products.filter((p) => p.type === "trouser").length },
     ];
     const soon = [
+      { id: "boys", label: "Boys", count: 0 },
       { id: "outerwear", label: "Outerwear", count: 0 },
       { id: "loafers", label: "Loafers", count: 0 },
       { id: "accessories", label: "Accessories", count: 0 },
@@ -64,6 +65,7 @@ export function CollectionView({
     let list = products;
     if (category === "shirts") list = list.filter((p) => p.type === "shirt");
     if (category === "trousers") list = list.filter((p) => p.type === "trouser");
+    if (category === "boys") list = [];
     if (category === "outerwear" || category === "loafers" || category === "accessories") list = [];
     /* Boys is a cut, not a separate catalogue; until the boys' sizes are
        live the honest answer is the full collection with a note. */
@@ -136,7 +138,13 @@ export function CollectionView({
           </nav>
 
           <div className="coll__grid-wrap">
-            {shown.length ? (
+            {category === "boys" ? (
+              <div className="coll__none">
+                <h2 className="d-h3">The boys’ room is being prepared</h2>
+                <p className="lead">We are developing a dedicated boys’ fit and size range. We will open this room when the pieces are ready.</p>
+                <button type="button" className="btn btn--solid" onClick={() => setCategory("all")}>Explore The Foundations</button>
+              </div>
+            ) : shown.length ? (
               <ul className="grid grid--4">
                 {shown.map(({ lead, siblings }, i) => (
                   <li key={lead.handle}>
