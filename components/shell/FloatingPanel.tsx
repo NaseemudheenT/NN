@@ -62,7 +62,7 @@ export function FloatingPanel() {
   }, [reducedMotion]);
   useEffect(() => {
     document.documentElement.style.setProperty("--nn-ambient-brightness", String(brightness / 100));
-    return () => document.documentElement.style.removeProperty("--nn-ambient-brightness");
+    return () => { document.documentElement.style.removeProperty("--nn-ambient-brightness"); };
   }, [brightness]);
 
   const action = (fn: () => void) => { setOpen(false); fn(); };
