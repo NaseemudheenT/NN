@@ -104,7 +104,7 @@ export function FlagshipExperience({ products }: { products: Product[] }) {
         <div className="nn-standard__copy"><p className="nn-kicker">THE NERO NOREN STANDARD</p><h2>Not more.<br/><em>More meaningful.</em></h2><p>We believe the most meaningful wardrobe is not the largest. It is the one where every piece earns its place — through thoughtful proportion, enduring materials and the confidence of simplicity.</p><Link href="/about" className="nn-glass-cta nn-glass-cta--dark">Discover our philosophy <span>↗</span></Link></div>
       </section>
 
-      <footer className="nn-footer" id="house"><div className="nn-footer__top"><Link className="nn-wordmark" href="/">NERO <span>NOREN</span></a><p>MORE THAN CLOTHING. A LIFESTYLE.</p><a href="#top">BACK TO TOP ↑</a></div><div className="nn-footer__links"><Link href="/contact">Contact</Link><Link href="/delivery">Delivery & returns</Link><Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link></div><small>© {new Date().getFullYear()} NERO NOREN. ALL RIGHTS RESERVED.</small></footer>
+      <footer className="nn-footer" id="house"><div className="nn-footer__top"><Link className="nn-wordmark" href="/">NERO <span>NOREN</span></Link><p>MORE THAN CLOTHING. A LIFESTYLE.</p><a href="#top">BACK TO TOP ↑</a></div><div className="nn-footer__links"><Link href="/contact">Contact</Link><Link href="/delivery">Delivery & returns</Link><Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link></div><small>© {new Date().getFullYear()} NERO NOREN. ALL RIGHTS RESERVED.</small></footer>
     </div>
   );
 }
