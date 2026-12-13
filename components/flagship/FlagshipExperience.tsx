@@ -15,7 +15,7 @@ export function FlagshipExperience({ products }: { products: Product[] }) {
   const [menu, setMenu] = useState(false);
   const featured = useMemo(() => products.slice(0, 4), [products]);
   return (
-    <main className="flagship">
+    <div className="flagship">
       <header className="flag-header">
         <a className="flag-wordmark" href="/" aria-label="Nero Noren home">NERO <span>NOREN</span></a>
         <nav className={menu ? "flag-nav is-open" : "flag-nav"} aria-label="Main navigation">
