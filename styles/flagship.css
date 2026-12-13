@@ -55,3 +55,52 @@
 .bagp__sum{border-radius:0;background:#e7e3da;box-shadow:none}
 .bagp .btn{border-radius:0;letter-spacing:.12em;text-transform:uppercase;font-size:10px}
 @media(max-width:800px){.coll{padding-top:4rem}.coll__head h1{font-size:54px}.coll__body{gap:1rem}.pdp__name{font-size:42px}.bagp__h{font-size:42px}}
+
+
+/* NERO NOREN — tactile glass navigation and showroom controls */
+.nn-header{position:sticky;top:0;background:rgba(239,237,230,.82);backdrop-filter:blur(24px) saturate(150%);-webkit-backdrop-filter:blur(24px) saturate(150%);border-bottom:1px solid rgba(255,255,255,.48)}
+.nn-header__actions a{display:inline-flex;align-items:center;gap:8px}
+.nn-opening__stamp{position:absolute;right:5.5%;top:50%;display:flex;align-items:center;gap:10px;padding:13px 17px;border:1px solid rgba(255,255,255,.28);border-radius:18px;background:rgba(246,242,233,.12);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);color:#f6f2e9;font-size:8px;letter-spacing:.16em;line-height:1.8;box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 12px 38px rgba(0,0,0,.12)}
+.nn-opening__stamp b{font-weight:500;color:#d7c9ae}
+.nn-glass-cta{display:inline-flex;align-items:center;justify-content:space-between;gap:32px;min-height:48px;padding:0 18px;border:1px solid rgba(255,255,255,.42);border-radius:15px;background:linear-gradient(135deg,rgba(255,255,255,.22),rgba(255,255,255,.07));box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 12px 34px rgba(0,0,0,.12);backdrop-filter:blur(22px) saturate(155%);-webkit-backdrop-filter:blur(22px) saturate(155%);color:#fff;text-decoration:none;text-transform:uppercase;font-size:9px;letter-spacing:.14em;transition:transform .35s cubic-bezier(.2,.8,.2,1),background .35s,border-color .35s}
+.nn-glass-cta:hover{transform:translateY(-3px);background:rgba(255,255,255,.25);border-color:rgba(255,255,255,.75)}
+.nn-glass-cta--dark{color:#282722;border-color:rgba(255,255,255,.7);background:rgba(255,255,255,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 10px 30px rgba(70,62,49,.08)}
+.nn-glass-cta--dark:hover{background:rgba(255,255,255,.72);color:#171714}
+.nn-room-rail{position:absolute;z-index:4;right:4.5%;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:5px;padding:12px;border:1px solid rgba(255,255,255,.22);border-radius:22px;background:rgba(22,22,20,.28);backdrop-filter:blur(24px) saturate(145%);-webkit-backdrop-filter:blur(24px) saturate(145%);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 20px 55px rgba(0,0,0,.16)}
+.nn-room-rail__label{padding:5px 10px 8px;color:rgba(255,255,255,.52);font-size:7px;letter-spacing:.2em}
+.nn-room-rail button{display:flex;align-items:center;gap:11px;min-width:42px;height:37px;padding:0 10px;border:1px solid transparent;border-radius:12px;background:transparent;color:rgba(255,255,255,.66);text-align:left;cursor:pointer;transition:all .28s}
+.nn-room-rail button span{font-size:8px;letter-spacing:.12em}
+.nn-room-rail button b{display:none;font-size:9px;font-weight:500;letter-spacing:.06em;white-space:nowrap}
+.nn-room-rail button:hover,.nn-room-rail button.is-active{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.22);color:#fff}
+.nn-room-rail button.is-active{padding-right:15px}
+.nn-room-rail button.is-active b{display:block}
+.nn-walk__copy{left:10%;width:min(570px,65vw)}
+.nn-walk__image{transition:filter .8s;filter:saturate(.82) contrast(1.03)}
+.nn-collection-tile{border-radius:3px}
+.nn-collection-tile:before{content:"";position:absolute;inset:10px;border:1px solid rgba(255,255,255,.24);z-index:1;pointer-events:none;transition:inset .45s}
+.nn-collection-tile:hover:before{inset:17px}
+.nn-collection-tile:after{transition:opacity .4s}
+.nn-collection-tile:hover:after{opacity:.82}
+.nn-opening__enter{border-radius:14px;background:rgba(255,255,255,.12);backdrop-filter:blur(16px);box-shadow:inset 0 1px 0 rgba(255,255,255,.22);gap:38px}
+.nn-header__actions button{display:none}
+@media(max-width:800px){
+  .nn-walk{height:700vh}
+  .nn-walk__copy{left:8%;right:8%;width:auto}
+  .nn-room-rail{top:auto;bottom:76px;left:6%;right:6%;transform:none;flex-direction:row;justify-content:space-between;gap:2px;padding:7px;border-radius:16px;overflow-x:auto}
+  .nn-room-rail__label{display:none}
+  .nn-room-rail button{justify-content:center;flex:1;min-width:34px;height:35px;padding:0 5px}
+  .nn-room-rail button.is-active{padding:0 9px}
+  .nn-room-rail button b{display:none!important}
+  .nn-room-rail button span{font-size:8px}
+  .nn-walk__bottom{bottom:22px}
+  .nn-opening__stamp{top:auto;right:7%;bottom:85px;padding:10px 12px}
+  .nn-header__actions button{display:inline-flex;align-items:center;justify-content:center}
+}
+@media(max-width:420px){
+  .nn-opening__stamp{display:none}
+  .nn-room-rail{left:4%;right:4%}
+  .nn-room-rail button{min-width:30px}
+}
+@media(prefers-reduced-motion:reduce){
+  .nn-glass-cta,.nn-collection-tile:before,.nn-collection-tile:after{transition:none}
+}
