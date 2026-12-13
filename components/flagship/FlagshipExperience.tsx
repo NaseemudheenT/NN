@@ -45,7 +45,7 @@ function Walkthrough() {
           <motion.p className="nn-walk__description" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .6, delay: .14 }}>{journey[active].copy}</motion.p>
           <motion.a className="nn-outline-link" href={journey[active].href} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: .22 }}>{journey[active].action}<span>↗</span></motion.a>
         </div>
-        <div className="nn-walk__bottom"><span>SCROLL TO MOVE THROUGH THE HOUSE</span><span>0{active + 1} / 05</span><div className="nn-walk__progress"><i style={{ width: ((active + 1) / 5 * 100) + "%" }} /></div></div>
+        <div className="nn-walk__bottom"><span>SCROLL TO MOVE THROUGH THE HOUSE</span><span>0{active + 1} / 07</span><div className="nn-walk__progress"><i style={{ width: ((active + 1) / 7 * 100) + "%" }} /></div></div>
       </div>
       <div className="nn-walk__steps" aria-label="Showroom journey">
         {journey.map((scene, i) => <div className="nn-walk__step" key={scene.id} aria-label={scene.eyebrow} />)}
