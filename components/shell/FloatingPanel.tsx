@@ -4,211 +4,120 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Monogram } from "@/components/brand/Monogram";
-import {
-  ArrowRight, Bag as BagIcon, Close, Hanger, Menu, Ruler, Search as SearchIcon,
-  Shield, Sound, Sparkle, Truck, User,
-} from "@/components/ui/icons";
 import { useBag } from "@/lib/bag/BagProvider";
 import { useSearch } from "@/components/shell/SearchProvider";
 import { useStylist } from "@/components/stylist/StylistProvider";
 import { useSoundscape } from "@/components/shell/SoundscapeProvider";
 import { useEscape, useFocusTrap, useLockScroll } from "@/lib/ui/overlay";
+import {
+  SlidersHorizontal, X, Search, ShoppingBag, Sparkles, Volume2, VolumeX,
+  Sun, Moon, House, Shirt, Users, Ruler, UserRound, Truck, ShieldCheck,
+  ArrowUpRight, CircleHelp, Accessibility,
+} from "lucide-react";
 
-/**
- * The floating panel.
- *
- * Everything the customer can do on this site reaches them through this one
- * object. It is a liquid-glass dock resting over the showroom, and it opens
- * into the full index of the shop — so there is never a feature that lives
- * only on some page you have to already know about.
- *
- * It floats rather than docking to an edge because the hall is the page: a
- * bar welded to the bottom of the viewport cuts the room off, and a panel
- * hovering in front of it reads as something you are holding while you walk
- * around.
- *
- * ── on the one visible control in here ───────────────────────────────
- * The sound toggle. Everything else about the room's atmosphere is
- * automatic and silent — the light follows the visitor's own hour and
- * weather and nothing announces it, which is the brief. Sound cannot work
- * that way: no browser will start audio without a gesture, so the choice is
- * a discreet control or no sound at all. It sits in here with the rest.
- */
-
-const SHOP = [
-  { href: "/men", label: "Men", note: "Shirts, trousers, outerwear" },
-  { href: "/boys", label: "Boys", note: "The same cut, scaled" },
-  { href: "/collection", label: "The Collection", note: "Collection 001 — The Foundations" },
-  { href: "/collection?category=outerwear", label: "Outerwear", note: "Coats and overcoats" },
-  { href: "/collection?category=loafers", label: "Loafers", note: "Leather, hand-finished" },
+const destinations = [
+  { href: "/", label: "The House", note: "Return to the flagship", Icon: House },
+  { href: "/collection", label: "Collection 001", note: "The Foundations", Icon: Shirt },
+  { href: "/men", label: "Menswear", note: "The men's collection", Icon: Users },
+  { href: "/boys", label: "Boys", note: "The boys' collection", Icon: Users },
+  { href: "/trial-room", label: "Trial room", note: "Fit and size guidance", Icon: Ruler },
+  { href: "/about", label: "Our standard", note: "The NERO NOREN philosophy", Icon: Sparkles },
 ];
 
-const ROOMS = [
-  { href: "/showroom", label: "The showroom", note: "Walk the hall", Icon: ArrowRight },
-  { href: "/atelier", label: "The atelier", note: "How it is made", Icon: Sparkle },
-  { href: "/trial-room", label: "Trial room", note: "Find your size before you buy", Icon: Hanger },
-  { href: "/stylist", label: "AI stylist", note: "Styling, from the real catalogue", Icon: Sparkle },
-];
-
-const HELP = [
-  { href: "/sizing", label: "Size guide", Icon: Ruler },
+const services = [
+  { href: "/account", label: "Your account", Icon: UserRound },
   { href: "/delivery", label: "Delivery & returns", Icon: Truck },
-  { href: "/care", label: "Garment care", Icon: Shield },
-  { href: "/about", label: "About Nero Noren", Icon: ArrowRight },
+  { href: "/sizing", label: "Size guide", Icon: Ruler },
+  { href: "/care", label: "Garment care", Icon: ShieldCheck },
+  { href: "/contact", label: "Contact the house", Icon: CircleHelp },
 ];
 
 export function FloatingPanel() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(false);
+  const [brightness, setBrightness] = useState(100);
   const { count, openBag } = useBag();
   const { open: openSearch } = useSearch();
   const { open: openStylist } = useStylist();
   const sound = useSoundscape();
-
   const ref = useFocusTrap<HTMLDivElement>(open);
+
   useEscape(open, () => setOpen(false));
   useLockScroll(open);
-
-  /* Navigating is finishing with the panel. */
   useEffect(() => setOpen(false), [pathname]);
+  useEffect(() => {
+    const onShortcut = (event: KeyboardEvent) => {
+      if ((event.metaKey || event.ctrlKey) && event.shiftKey && event.key.toLowerCase() === "c") {
+        event.preventDefault();
+        setOpen(value => !value);
+      }
+    };
+    window.addEventListener("keydown", onShortcut);
+    return () => window.removeEventListener("keydown", onShortcut);
+  }, []);
+  useEffect(() => {
+    document.documentElement.dataset.nnMotion = reducedMotion ? "reduced" : "full";
+    return () => { delete document.documentElement.dataset.nnMotion; };
+  }, [reducedMotion]);
+  useEffect(() => {
+    document.documentElement.style.setProperty("--nn-ambient-brightness", String(brightness / 100));
+    return () => { document.documentElement.style.removeProperty("--nn-ambient-brightness"); };
+  }, [brightness]);
+
+  const action = (fn: () => void) => { setOpen(false); fn(); };
 
   return (
     <>
       <div className="dock" data-open={open || undefined}>
-        {/* ── the dock: five things, always within thumb reach ──── */}
-        <div className="dock__bar glass glass--refract">
-          <button
-            type="button"
-            className="dock__btn"
-            onClick={() => setOpen((v) => !v)}
-            aria-expanded={open}
-            aria-controls="nn-panel"
-            aria-label={open ? "Close the menu" : "Open the menu"}
-          >
-            {open ? <Close size={19} /> : <Menu size={19} />}
-            <span className="dock__label">{open ? "Close" : "Menu"}</span>
+        <div className="dock__bar nn-control-trigger">
+          <span className="nn-control-trigger__brand"><Monogram size={17}/></span>
+          <button type="button" className="dock__btn" onClick={() => setOpen(v => !v)} aria-expanded={open} aria-controls="nn-panel" aria-label={open ? "Close Control Centre" : "Open Control Centre"}>
+            {open ? <X size={19}/> : <SlidersHorizontal size={19}/>}
+            <span className="dock__label">Control</span>
           </button>
-
-          <button type="button" className="dock__btn" onClick={openSearch} aria-label="Search the collection">
-            <SearchIcon size={19} />
-            <span className="dock__label">Search</span>
-          </button>
-
-          {/* the stylist, as the NN mark itself */}
-          <button type="button" className="dock__orb" onClick={openStylist} aria-label="Ask the Nero Noren stylist">
-            <span className="dock__orb-ring" aria-hidden />
-            <Monogram size={17} />
-          </button>
-
-          <Link href="/trial-room" className="dock__btn" aria-label="Trial room">
-            <Hanger size={19} />
-            <span className="dock__label">Trial</span>
-          </Link>
-
-          <button type="button" className="dock__btn" onClick={openBag} aria-label={`Bag, ${count} items`}>
-            <span className="dock__bag">
-              <BagIcon size={19} />
-              {count > 0 ? <span className="dock__count tnum">{count}</span> : null}
-            </span>
-            <span className="dock__label">Bag</span>
-          </button>
+          <button type="button" className="dock__btn" onClick={openSearch} aria-label="Search the collection"><Search size={19}/><span className="dock__label">Search</span></button>
+          <button type="button" className="dock__orb" onClick={openStylist} aria-label="Open NERO NOREN stylist"><span className="dock__orb-ring" aria-hidden/><Sparkles size={17}/></button>
+          <button type="button" className="dock__btn" onClick={openBag} aria-label={`Open bag, ${count} items`}><span className="dock__bag"><ShoppingBag size={19}/>{count > 0 ? <span className="dock__count">{count}</span> : null}</span><span className="dock__label">Bag</span></button>
         </div>
 
-        {/* ── the panel the dock opens into ────────────────────── */}
-        <div
-          id="nn-panel"
-          ref={ref}
-          className="panel glass glass--refract"
-          role="dialog"
-          aria-modal={open}
-          aria-label="Everything at Nero Noren"
-          hidden={!open}
-          tabIndex={-1}
-        >
+        <section id="nn-panel" ref={ref} className="panel nn-control-panel" role="dialog" aria-modal={open} aria-label="NERO NOREN Control Centre" hidden={!open} tabIndex={-1}>
           <div className="panel__scroll">
-            <div className="panel__grid">
-              <section className="panel__col">
-                <h2 className="label label--soft panel__head">Shop</h2>
-                <ul className="panel__list">
-                  {SHOP.map((s) => (
-                    <li key={s.href}>
-                      <Link href={s.href} className="panel__row">
-                        <span className="panel__row-main">{s.label}</span>
-                        <span className="panel__row-note">{s.note}</span>
-                        <ArrowRight size={16} className="panel__row-arrow" />
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </section>
+            <header className="nn-control-head">
+              <div><p className="nn-control-eyebrow">NERO NOREN · SYSTEM</p><h2>Control Centre</h2><p>Everything in the house, within reach.</p></div>
+              <button type="button" className="nn-control-close" onClick={() => setOpen(false)} aria-label="Close Control Centre"><X size={18}/></button>
+            </header>
 
-              <section className="panel__col">
-                <h2 className="label label--soft panel__head">The showroom</h2>
-                <ul className="panel__list">
-                  {ROOMS.map(({ href, label, note, Icon }) => (
-                    <li key={href}>
-                      <Link href={href} className="panel__row">
-                        <Icon size={16} className="panel__row-icon" />
-                        <span className="panel__row-main">{label}</span>
-                        <span className="panel__row-note">{note}</span>
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-
-              <section className="panel__col">
-                <h2 className="label label--soft panel__head">You</h2>
-                <ul className="panel__list">
-                  <li>
-                    <button type="button" className="panel__row" onClick={openBag}>
-                      <BagIcon size={16} className="panel__row-icon" />
-                      <span className="panel__row-main">Your bag</span>
-                      <span className="panel__row-note">{count === 0 ? "Empty" : `${count} piece${count === 1 ? "" : "s"}`}</span>
-                    </button>
-                  </li>
-                  <li>
-                    <Link href="/account" className="panel__row">
-                      <User size={16} className="panel__row-icon" />
-                      <span className="panel__row-main">Account</span>
-                      <span className="panel__row-note">Orders and addresses</span>
-                    </Link>
-                  </li>
-                  {HELP.map(({ href, label, Icon }) => (
-                    <li key={href}>
-                      <Link href={href} className="panel__row">
-                        <Icon size={16} className="panel__row-icon" />
-                        <span className="panel__row-main">{label}</span>
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            </div>
-
-            {/* ── the room ─────────────────────────────────────
-                The only atmosphere control that exists, and it exists
-                only because browsers require a gesture before they will
-                play anything. The light needs no control and has none. */}
-            <div className="panel__room">
-              <button
-                type="button"
-                className="btn btn--glass btn--sm"
-                onClick={sound.toggle}
-                aria-pressed={sound.playing}
-              >
-                <Sound size={16} on={sound.playing} />
-                {sound.playing ? "Sound on" : "Sound off"}
+            <div className="nn-control-quick">
+              <button type="button" className="nn-control-tile" onClick={sound.toggle} aria-pressed={sound.playing}>
+                <span className="nn-control-tile__icon">{sound.playing ? <Volume2/> : <VolumeX/>}</span><b>{sound.playing ? "Sound on" : "Sound off"}</b><small>{sound.playing ? sound.name : "Showroom ambience"}</small>
               </button>
-              <p className="panel__room-note small muted">
-                {sound.playing ? sound.name : "The showroom has an atmosphere. It is off until you ask for it."}
-              </p>
+              <button type="button" className="nn-control-tile" onClick={() => setReducedMotion(v => !v)} aria-pressed={reducedMotion}>
+                <span className="nn-control-tile__icon"><Accessibility/></span><b>{reducedMotion ? "Reduced motion" : "Full motion"}</b><small>Motion preference</small>
+              </button>
+              <button type="button" className="nn-control-tile" onClick={() => action(openSearch)}>
+                <span className="nn-control-tile__icon"><Search/></span><b>Search</b><small>Find a piece or room</small>
+              </button>
+              <button type="button" className="nn-control-tile" onClick={() => action(openStylist)}>
+                <span className="nn-control-tile__icon"><Sparkles/></span><b>House stylist</b><small>Personal styling assistant</small>
+              </button>
             </div>
-          </div>
-        </div>
-      </div>
 
-      {open ? <button type="button" className="dock__scrim" aria-label="Close menu" onClick={() => setOpen(false)} /> : null}
+            <div className="nn-control-brightness">
+              <div className="nn-control-section-title"><span>Room light</span><span>{brightness}%</span></div>
+              <div className="nn-control-slider"><Sun size={17}/><input aria-label="Adjust page brightness" type="range" min="65" max="115" value={brightness} onChange={e => setBrightness(Number(e.target.value))}/><Moon size={17}/></div>
+            </div>
+
+            <div className="nn-control-columns">
+              <section><h3 className="nn-control-section-title">Navigate the house</h3><ul className="nn-control-links">{destinations.map(({href,label,note,Icon}) => <li key={href}><Link href={href} onClick={() => setOpen(false)} aria-current={pathname === href ? "page" : undefined}><Icon size={17}/><span><b>{label}</b><small>{note}</small></span><ArrowUpRight size={14}/></Link></li>)}</ul></section>
+              <section><h3 className="nn-control-section-title">Your space</h3><ul className="nn-control-links">{services.map(({href,label,Icon}) => <li key={href}><Link href={href} onClick={() => setOpen(false)}><Icon size={17}/><span><b>{label}</b></span><ArrowUpRight size={14}/></Link></li>)}</ul><button type="button" className="nn-control-bag" onClick={() => action(openBag)}><ShoppingBag size={17}/><span><b>Your bag</b><small>{count} {count === 1 ? "piece" : "pieces"} selected</small></span><ArrowUpRight size={14}/></button></section>
+            </div>
+            <footer className="nn-control-foot"><span>THE HOUSE IS YOURS TO EXPLORE</span><span>NN · 001</span></footer>
+          </div>
+        </section>
+      </div>
+      {brightness !== 100 ? <div className="nn-ambient-overlay" style={{opacity: Math.max(0, (100 - brightness) / 100)}} aria-hidden/> : null}
+      {open ? <button type="button" className="dock__scrim" aria-label="Close Control Centre" onClick={() => setOpen(false)}/> : null}
     </>
   );
 }

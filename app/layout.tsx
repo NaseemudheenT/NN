@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Hanken_Grotesk } from "next/font/google";
 import "./globals.css";
 
 import { Shell } from "@/components/shell/Shell";
@@ -7,21 +6,6 @@ import { Footer } from "@/components/shell/Footer";
 import { BagProvider } from "@/lib/bag/BagProvider";
 import { loadCatalogue } from "@/lib/catalog";
 import { env, shopifyReady } from "@/lib/env";
-
-const cormorant = Cormorant_Garamond({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
-  style: ["normal", "italic"],
-  variable: "--font-cormorant",
-  display: "swap",
-});
-
-const hanken = Hanken_Grotesk({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
-  variable: "--font-hanken",
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL(env.siteUrl),
@@ -70,7 +54,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
      the site, and Cormorant Garamond — the brand's display face — never
      rendered once. Moving them up one node fixes the whole cascade. */
   return (
-    <html lang="en-IN" className={`${cormorant.variable} ${hanken.variable}`} suppressHydrationWarning>
+    <html lang="en-IN" suppressHydrationWarning>
       <body>
         <BagProvider shopLive={shopifyReady()}>
           <Shell catalogue={products} footer={<Footer />}>
