@@ -6,6 +6,7 @@ import { motion, useMotionValueEvent, useScroll, useTransform } from "framer-mot
 import { ArrowDown, ArrowUpRight, Menu as MenuIcon, X, ShoppingBag, Sparkles } from "lucide-react";
 import type { Product } from "@/lib/catalog/types";
 import { ProductCard } from "@/components/shop/ProductCard";
+import { FashionScrollFilms } from "@/components/flagship/FashionScrollFilms";
 
 const journey = [
   { id: "arrival", number: "00", label: "Arrival", eyebrow: "THE HOUSE · ARRIVAL", title: "A quieter kind\nof arrival.", copy: "Welcome to NERO NOREN. A considered world of modern menswear, shaped around the pieces you return to.", action: "Enter the house", href: "#walkthrough", image: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=2400&q=92", position: "center 52%" },
@@ -83,6 +84,7 @@ export function FlagshipExperience({ products }: { products: Product[] }) {
       </section>
 
       <Walkthrough />
+      <FashionScrollFilms />
 
       <section className="nn-collections" id="collections">
         <div className="nn-section-heading"><div><p className="nn-kicker">DISCOVER THE HOUSE</p><h2>Choose your <em>room.</em></h2></div><p>Move directly to what you came for.<br/>The house is yours to explore.</p></div>

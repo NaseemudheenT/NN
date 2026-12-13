@@ -147,3 +147,35 @@
 html[data-nn-motion="reduced"] *,html[data-nn-motion="reduced"] *::before,html[data-nn-motion="reduced"] *::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 @media(max-width:760px){.dock{left:9px;max-width:calc(100vw - 18px);gap:7px}.dock__bar.nn-control-trigger{padding:7px 5px;border-radius:18px}.dock__bar.nn-control-trigger .dock__btn{min-width:40px;min-height:40px}.dock__bar.nn-control-trigger .dock__label{display:none}.dock__bar.nn-control-trigger .dock__orb{width:36px;height:36px}.nn-control-panel{width:calc(100vw - 68px);max-height:84vh;border-radius:20px}.nn-control-panel .panel__scroll{padding:17px;max-height:84vh}.nn-control-quick{grid-template-columns:repeat(2,minmax(0,1fr))}.nn-control-tile{min-height:94px}.nn-control-columns{grid-template-columns:1fr;gap:16px}.nn-control-head h2{font-size:25px}}
 @media(max-width:380px){.nn-control-panel{width:calc(100vw - 60px)}.nn-control-quick{gap:6px}.nn-control-tile{padding:9px}}
+
+
+/* Cinematic scroll-scrubbed fashion-house films — adapted from the two supplied motion studies. */
+.nn-films{background:#11110f;color:#f3f0e8}
+.nn-film{height:270vh;position:relative;background:#11110f}
+.nn-film__stage{height:100svh;min-height:620px;position:sticky;top:0;overflow:hidden;isolation:isolate;background:#24231f}
+.nn-film__video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:-2;filter:saturate(.78) contrast(1.04)}
+.nn-film__veil{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(9,9,8,.72),rgba(9,9,8,.25) 55%,rgba(9,9,8,.12)),linear-gradient(0deg,rgba(9,9,8,.42),transparent 35%)}
+.nn-film__copy{position:absolute;left:clamp(28px,10vw,160px);top:29%;width:min(590px,70vw);will-change:transform,opacity}
+.nn-film__copy h2{font-family:var(--serif);font-weight:350;font-size:clamp(64px,8.5vw,126px);line-height:.92;letter-spacing:-.055em;margin:20px 0 24px}
+.nn-film__copy h2 span{display:block}
+.nn-film__description{max-width:390px;color:rgba(243,240,232,.78);font-size:13px;line-height:1.9;margin:0 0 28px}
+.nn-film__cta{display:inline-flex;align-items:center;gap:42px;padding:14px 17px;border:1px solid rgba(255,255,255,.55);border-radius:14px;background:rgba(255,255,255,.11);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);color:#fff;text-decoration:none;font-size:9px;letter-spacing:.15em;text-transform:uppercase;transition:background .3s,transform .3s}
+.nn-film__cta:hover{background:rgba(255,255,255,.22);transform:translateY(-2px)}
+.nn-film__meta{position:absolute;left:5.5%;right:5.5%;top:30px;display:flex;justify-content:space-between;color:rgba(255,255,255,.75);font-size:8px;letter-spacing:.2em}
+.nn-film__progress{position:absolute;left:5.5%;right:5.5%;bottom:62px;height:1px;background:rgba(255,255,255,.28)}
+.nn-film__progress i{display:block;height:1px;background:#fff}
+.nn-film__scroll{position:absolute;left:5.5%;bottom:30px;color:rgba(255,255,255,.72);font-size:8px;letter-spacing:.18em}
+.nn-film__track{height:1px;background:#171714}
+@media(max-width:800px){
+ .nn-film{height:220vh}
+ .nn-film__stage{min-height:590px}
+ .nn-film__video{object-position:58% center}
+ .nn-film__veil{background:linear-gradient(90deg,rgba(9,9,8,.66),rgba(9,9,8,.18)),linear-gradient(0deg,rgba(9,9,8,.48),transparent 45%)}
+ .nn-film__copy{left:8%;right:8%;top:29%;width:auto}
+ .nn-film__copy h2{font-size:clamp(58px,13vw,88px)}
+ .nn-film__description{font-size:12px;max-width:330px}
+ .nn-film__meta{left:7%;right:7%;top:22px;font-size:7px}
+ .nn-film__progress{left:7%;right:7%;bottom:54px}
+ .nn-film__scroll{left:7%;bottom:24px;font-size:7px}
+}
+@media(prefers-reduced-motion:reduce){.nn-film{height:100svh}.nn-film__stage{position:relative}.nn-film__video{display:none}.nn-film__stage{background-size:cover;background-position:center}.nn-film__cta{transition:none}}
