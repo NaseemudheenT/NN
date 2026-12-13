@@ -3,7 +3,7 @@
 import { useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll, useTransform } from "framer-motion";
-import { ArrowDown, ArrowRight, ArrowUpRight, Check, Plus, X } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight, Check, X } from "lucide-react";
 import { useBag } from "@/lib/bag/BagProvider";
 import type { Product } from "@/lib/catalog/types";
 
@@ -84,11 +84,13 @@ function Walkthrough({ onRoom }: { onRoom: (id: string) => void }) {
   const ref = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
-  const ranges = rooms.map((_, i) => {
-    const start = i / rooms.length;
-    const end = (i + 1) / rooms.length;
-    return useTransform(scrollYProgress, [Math.max(0, start - .045), start, Math.min(1, end + .045)], [0, 1, 0]);
-  });
+  const opacity0 = useTransform(scrollYProgress, [0, .08, .17], [1, 1, 0]);
+  const opacity1 = useTransform(scrollYProgress, [.08, .17, .32, .38], [0, 1, 1, 0]);
+  const opacity2 = useTransform(scrollYProgress, [.25, .34, .49, .55], [0, 1, 1, 0]);
+  const opacity3 = useTransform(scrollYProgress, [.42, .51, .66, .72], [0, 1, 1, 0]);
+  const opacity4 = useTransform(scrollYProgress, [.59, .68, .83, .89], [0, 1, 1, 0]);
+  const opacity5 = useTransform(scrollYProgress, [.76, .85, 1], [0, 1, 1]);
+  const ranges = [opacity0, opacity1, opacity2, opacity3, opacity4, opacity5];
   useMotionValueEvent(scrollYProgress, "change", (value) => {
     setActive(Math.min(rooms.length - 1, Math.floor(value * rooms.length)));
   });
