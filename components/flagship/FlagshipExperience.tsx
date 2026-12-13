@@ -1,73 +1,99 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
+import { motion, useMotionValueEvent, useScroll, useTransform } from "framer-motion";
 import type { Product } from "@/lib/catalog/types";
+import { ProductCard } from "@/components/shop/ProductCard";
 import { formatMinor } from "@/lib/money";
 
-const rooms = [
-  { no: "01", name: "The Foundations", note: "The pieces that stay.", href: "/collections/the-foundations", image: "https://images.unsplash.com/photo-1618354691373-d851c5c3a990?auto=format&fit=crop&w=1800&q=88", tone: "stone" },
-  { no: "02", name: "Shirting", note: "Considered in every detail.", href: "/collections/shirts", image: "https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=1800&q=88", tone: "warm" },
-  { no: "03", name: "The Trouser Room", note: "A better line. A better fit.", href: "/collections/trousers", image: "https://images.unsplash.com/photo-1511174511562-5f7f18b874f8?auto=format&fit=crop&w=1800&q=88", tone: "dark" },
-  { no: "04", name: "Boys", note: "A considered start.", href: "/collections/boys", image: "https://images.unsplash.com/photo-1519238263530-99a5a2b6f7e4?auto=format&fit=crop&w=1800&q=88", tone: "light" },
+const journey = [
+  { id: "arrival", eyebrow: "THE HOUSE · ARRIVAL", title: "A quieter kind\nof arrival.", copy: "Welcome to NERO NOREN. A considered world of modern menswear, shaped around the pieces you return to.", action: "Enter the house", href: "#walkthrough", image: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=2400&q=92", position: "center 52%" },
+  { id: "hall", eyebrow: "THE HOUSE · RECEPTION", title: "Space to\nslow down.", copy: "Warm stone, natural light and room to discover. Begin with the collection that makes everyday dressing feel considered.", action: "Explore the collections", href: "#collections", image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=2400&q=90", position: "center 48%" },
+  { id: "shirts", eyebrow: "ROOM 01 · SHIRTING", title: "The art of\nthe everyday.", copy: "Oxford, poplin and considered stripes. Essential shirts with the right balance of structure and ease.", action: "Shop shirts", href: "/collection?category=shirts", image: "https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=2400&q=90", position: "center 40%" },
+  { id: "trousers", eyebrow: "ROOM 02 · TROUSER ROOM", title: "A better\nfoundation.", copy: "Clean lines, thoughtful proportions and colours designed to work with the rest of your wardrobe.", action: "Shop trousers", href: "/collection?category=trousers", image: "https://images.unsplash.com/photo-1511174511562-5f7f18b874f8?auto=format&fit=crop&w=2400&q=90", position: "center 45%" },
+  { id: "boys", eyebrow: "ROOM 03 · BOYS", title: "Good taste\nhas no age.", copy: "A considered start for the next generation. The same attention to detail, made for growing days.", action: "Discover boys", href: "/collection?category=boys", image: "https://images.unsplash.com/photo-1519238263530-99a5a2b6f7e4?auto=format&fit=crop&w=2400&q=90", position: "center 42%" },
 ];
+
+function Walkthrough() {
+  const ref = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState(0);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
+  const p0 = useTransform(scrollYProgress, [0, .12, .2], [1, 1, 0]);
+  const p1 = useTransform(scrollYProgress, [.12, .2, .38, .46], [0, 1, 1, 0]);
+  const p2 = useTransform(scrollYProgress, [.38, .46, .62, .7], [0, 1, 1, 0]);
+  const p3 = useTransform(scrollYProgress, [.62, .7, .82, .9], [0, 1, 1, 0]);
+  const p4 = useTransform(scrollYProgress, [.82, .9, 1], [0, 1, 1]);
+  const opacities = [p0, p1, p2, p3, p4];
+  useMotionValueEvent(scrollYProgress, "change", (v) => {
+    const index = v < .2 ? 0 : v < .46 ? 1 : v < .7 ? 2 : v < .9 ? 3 : 4;
+    setActive(index);
+  });
+  return (
+    <div className="nn-walk" id="walkthrough" ref={ref}>
+      <div className="nn-walk__stage">
+        {journey.map((scene, i) => (
+          <motion.div key={scene.id} className="nn-walk__image" style={{ opacity: opacities[i], backgroundImage: "url('" + scene.image + "')", backgroundPosition: scene.position }} />
+        ))}
+        <div className="nn-walk__shade" />
+        <div className="nn-walk__top"><span>NERO NOREN</span><span>THE FLAGSHIP HOUSE · 001</span></div>
+        <div className="nn-walk__copy" key={journey[active].id}>
+          <motion.p className="nn-kicker" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .55 }}>{journey[active].eyebrow}</motion.p>
+          <motion.h2 initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .7, delay: .06 }}>{journey[active].title.split("\n").map((line) => <span key={line}>{line}</span>)}</motion.h2>
+          <motion.p className="nn-walk__description" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .6, delay: .14 }}>{journey[active].copy}</motion.p>
+          <motion.a className="nn-outline-link" href={journey[active].href} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: .22 }}>{journey[active].action}<span>↗</span></motion.a>
+        </div>
+        <div className="nn-walk__bottom"><span>SCROLL TO MOVE THROUGH THE HOUSE</span><span>0{active + 1} / 05</span><div className="nn-walk__progress"><i style={{ width: ((active + 1) / 5 * 100) + "%" }} /></div></div>
+      </div>
+      <div className="nn-walk__steps" aria-label="Showroom journey">
+        {journey.map((scene, i) => <div className="nn-walk__step" key={scene.id} aria-label={scene.eyebrow} />)}
+      </div>
+    </div>
+  );
+}
 
 export function FlagshipExperience({ products }: { products: Product[] }) {
   const [menu, setMenu] = useState(false);
   const featured = useMemo(() => products.slice(0, 4), [products]);
   return (
-    <div className="flagship">
-      <header className="flag-header">
-        <a className="flag-wordmark" href="/" aria-label="Nero Noren home">NERO <span>NOREN</span></a>
-        <nav className={menu ? "flag-nav is-open" : "flag-nav"} aria-label="Main navigation">
-          <a href="#collections" onClick={() => setMenu(false)}>Collections</a>
-          <a href="#house" onClick={() => setMenu(false)}>The House</a>
-          <a href="#craft" onClick={() => setMenu(false)}>Our Standard</a>
+    <div className="nn-flagship">
+      <header className="nn-header">
+        <a className="nn-wordmark" href="/" aria-label="NERO NOREN home">NERO <span>NOREN</span></a>
+        <nav className={menu ? "nn-nav is-open" : "nn-nav"} aria-label="Main navigation">
+          <a href="#collections" onClick={() => setMenu(false)}>Collections</a><a href="#house" onClick={() => setMenu(false)}>The House</a><a href="#standard" onClick={() => setMenu(false)}>Our Standard</a>
         </nav>
-        <div className="flag-actions"><a href="/account">Account</a><a className="flag-bag" href="/bag">Bag <span>↗</span></a><button className="flag-menu" onClick={() => setMenu(!menu)} aria-label="Toggle navigation">{menu ? "Close" : "Menu"}</button></div>
+        <div className="nn-header__actions"><a href="/account">Account</a><a href="/bag">Bag <span>↗</span></a><button onClick={() => setMenu(!menu)} aria-label="Toggle navigation">{menu ? "Close" : "Menu"}</button></div>
       </header>
 
-      <section className="flag-hero" aria-label="Nero Noren flagship">
-        <div className="flag-hero-image" />
-        <div className="flag-hero-shade" />
-        <div className="flag-hero-copy">
-          <p className="flag-kicker">NERO NOREN · THE FLAGSHIP HOUSE</p>
-          <h1>Dress with<br/><em>intention.</em></h1>
-          <p className="flag-intro">A quieter approach to getting dressed.<br/>Made to be worn. Made to remain.</p>
-          <a className="flag-cta" href="#collections">Enter the collection <span>↘</span></a>
-        </div>
-        <div className="flag-hero-foot"><span>COLLECTION 001 — THE FOUNDATIONS</span><span>EST. WITH INTENTION</span><span>SCROLL TO EXPLORE ↓</span></div>
-        <div className="flag-vertical">TIMELESS STYLE BUILDS CHARACTER</div>
+      <section className="nn-opening">
+        <div className="nn-opening__image" />
+        <div className="nn-opening__veil" />
+        <div className="nn-opening__copy"><p className="nn-kicker">NERO NOREN · COLLECTION 001</p><h1>Timeless style.<br/><em>Made personal.</em></h1><p>A considered wardrobe for the way you live.<br/>Discover the pieces that stay with you.</p><a href="#walkthrough" className="nn-opening__enter">Begin your visit <span>↓</span></a></div>
+        <div className="nn-opening__foot"><span>THE FOUNDATIONS</span><span>MEN · BOYS</span><span>MADE TO REMAIN</span></div>
       </section>
 
-      <section className="flag-intro-band" id="house">
-        <p className="flag-kicker">A DIFFERENT KIND OF WARDROBE</p>
-        <h2>Less, but <em>better.</em></h2>
-        <p>We believe the most meaningful wardrobe is not the largest. It is the one where every piece earns its place — through thoughtful proportion, enduring materials and the confidence of simplicity.</p>
-      </section>
+      <Walkthrough />
 
-      <section className="flag-collections" id="collections">
-        <div className="flag-section-head"><div><p className="flag-kicker">WALK THROUGH THE HOUSE · 01—04</p><h2>Find your <em>room.</em></h2></div><p>Explore the collection at your own pace.<br/>Every room has something worth discovering.</p></div>
-        <div className="flag-room-grid">
-          {rooms.map((room) => <a className={"flag-room flag-room--" + room.tone} href={room.href} key={room.no} style={{ backgroundImage: "linear-gradient(180deg, transparent 35%, rgba(12,12,11,.72)), url('" + room.image + "')" }}>
-            <span className="flag-room-no">{room.no} / COLLECTION</span><span className="flag-room-bottom"><span><strong>{room.name}</strong><small>{room.note}</small></span><i>↗</i></span>
-          </a>)}
+      <section className="nn-collections" id="collections">
+        <div className="nn-section-heading"><div><p className="nn-kicker">DISCOVER THE HOUSE</p><h2>Choose your <em>room.</em></h2></div><p>Move directly to what you came for.<br/>The house is yours to explore.</p></div>
+        <div className="nn-collection-grid">
+          <a className="nn-collection-tile nn-tile--foundations" href="/collection"><span>COLLECTION 001</span><div><strong>The Foundations</strong><small>Eight considered essentials</small></div><i>↗</i></a>
+          <a className="nn-collection-tile nn-tile--shirts" href="/collection?category=shirts"><span>ROOM 01</span><div><strong>Shirting</strong><small>Oxford · Poplin · Stripe</small></div><i>↗</i></a>
+          <a className="nn-collection-tile nn-tile--trousers" href="/collection?category=trousers"><span>ROOM 02</span><div><strong>Trousers</strong><small>Tailored · Pleated</small></div><i>↗</i></a>
+          <a className="nn-collection-tile nn-tile--boys" href="/collection?category=boys"><span>ROOM 03</span><div><strong>Boys</strong><small>A considered beginning</small></div><i>↗</i></a>
         </div>
       </section>
 
-      <section className="flag-featured" id="craft">
-        <div className="flag-section-head"><div><p className="flag-kicker">SELECTED PIECES · COLLECTION 001</p><h2>Considered <em>essentials.</em></h2></div><a className="flag-text-link" href="/collections/the-foundations">View the collection ↗</a></div>
-        {featured.length ? <div className="flag-product-grid">{featured.map((p) => <a className="flag-product" href={"/products/" + p.handle} key={p.handle}>
-          <div className="flag-product-image">{p.images?.[0]?.url ? <img src={p.images[0].url} alt={p.images[0].alt || p.title}/> : <div className="flag-product-placeholder" style={{background: p.hex || "#d7d0c5"}}/>}<span>DISCOVER PIECE ↗</span></div>
-          <div className="flag-product-meta"><div><strong>{p.name}</strong><small>{p.colour} · {p.fabric}</small></div><b>{formatMinor(p.priceMinor, p.currency)}</b></div>
-        </a>)}</div> : <p className="flag-empty">The first collection is being prepared.</p>}
+      <section className="nn-featured">
+        <div className="nn-section-heading"><div><p className="nn-kicker">COLLECTION 001 · THE FOUNDATIONS</p><h2>Pieces worth <em>keeping.</em></h2></div><a className="nn-underlink" href="/collection">View all pieces ↗</a></div>
+        {featured.length ? <div className="nn-featured__grid">{featured.map((product) => <div key={product.handle}><ProductCard product={product} sizes="(max-width: 760px) 50vw, 24vw" /></div>)}</div> : <p>Our first collection is being prepared.</p>}
       </section>
 
-      <section className="flag-manifesto">
-        <div className="flag-manifesto-image" />
-        <div className="flag-manifesto-copy"><p className="flag-kicker">THE NERO NOREN STANDARD</p><h2>Not more.<br/><em>More meaningful.</em></h2><p>Clothing is part of how we move through the world. We make considered pieces for everyday life — with care for the cut, the cloth and the person wearing them.</p><a className="flag-cta flag-cta--dark" href="/about">Discover our philosophy <span>↗</span></a></div>
+      <section className="nn-standard" id="standard">
+        <div className="nn-standard__image" />
+        <div className="nn-standard__copy"><p className="nn-kicker">THE NERO NOREN STANDARD</p><h2>Not more.<br/><em>More meaningful.</em></h2><p>We believe the most meaningful wardrobe is not the largest. It is the one where every piece earns its place — through thoughtful proportion, enduring materials and the confidence of simplicity.</p><a href="/about" className="nn-outline-link nn-outline-link--dark">Discover our philosophy <span>↗</span></a></div>
       </section>
 
-      <footer className="flag-footer"><a className="flag-wordmark" href="/">NERO <span>NOREN</span></a><p>MORE THAN CLOTHING. A LIFESTYLE.</p><div><a href="/contact">Contact</a><a href="/shipping">Delivery & returns</a><a href="/privacy">Privacy</a></div><small>© {new Date().getFullYear()} NERO NOREN. ALL RIGHTS RESERVED.</small></footer>
-    </main>
+      <footer className="nn-footer" id="house"><div className="nn-footer__top"><a className="nn-wordmark" href="/">NERO <span>NOREN</span></a><p>MORE THAN CLOTHING. A LIFESTYLE.</p><a href="#top">BACK TO TOP ↑</a></div><div className="nn-footer__links"><a href="/contact">Contact</a><a href="/delivery">Delivery & returns</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div><small>© {new Date().getFullYear()} NERO NOREN. ALL RIGHTS RESERVED.</small></footer>
+    </div>
   );
 }
