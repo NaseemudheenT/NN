@@ -109,7 +109,7 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
 .nn-hero__copy > p:not(.nn-eyebrow) { color: rgba(255,255,255,.78); font-size: clamp(12px,1.2vw,15px); line-height: 1.9; }
 .nn-hero__enter { display: inline-flex; align-items: center; gap: 16px; margin-top: 32px; padding: 13px 0; border-bottom: 1px solid rgba(255,255,255,.7); font-size: 10px; letter-spacing: .16em; text-transform: uppercase; }
 .nn-hero__bottom { position: absolute; z-index: 1; left: clamp(28px,4vw,64px); right: clamp(28px,4vw,64px); bottom: 28px; display: flex; justify-content: space-between; color: rgba(255,255,255,.68); font-size: 8px; letter-spacing: .18em; }
-.nn-journey { position: relative; height: calc(100svh * 6); background: #14120f; color: white; }
+.nn-journey { position: relative; height: 600svh; background: #14120f; color: white; }
 .nn-journey__stage { position: sticky; top: 0; height: 100svh; overflow: hidden; }
 .nn-journey__scene { position: absolute; inset: 0; background-position: center; background-size: cover; will-change: opacity; }
 .nn-journey__veil { position: absolute; inset: 0; background: linear-gradient(90deg,rgba(0,0,0,.7),rgba(0,0,0,.28) 55%,rgba(0,0,0,.08)),linear-gradient(0deg,rgba(0,0,0,.48),transparent 32%); }
@@ -212,7 +212,7 @@ html[data-quiet="true"] *,html[data-quiet="true"] *::before,html[data-quiet="tru
   .nn-hero__copy h1 { font-size: clamp(52px,15vw,76px); }
   .nn-hero__bottom { left: 24px; right: 24px; bottom: 22px; font-size: 7px; }
   .nn-hero__bottom span:nth-child(2) { display: none; }
-  .nn-journey { height: calc(100svh * 6); }
+  .nn-journey { height: 600svh; }
   .nn-journey__frame { padding: 84px 24px 24px; }
   .nn-journey__meta { font-size: 7px; }
   .nn-journey__copy { width: min(82vw,420px); margin: auto 0 23vh; }
