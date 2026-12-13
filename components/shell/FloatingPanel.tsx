@@ -47,6 +47,16 @@ export function FloatingPanel() {
   useLockScroll(open);
   useEffect(() => setOpen(false), [pathname]);
   useEffect(() => {
+    const onShortcut = (event: KeyboardEvent) => {
+      if ((event.metaKey || event.ctrlKey) && event.shiftKey && event.key.toLowerCase() === "c") {
+        event.preventDefault();
+        setOpen(value => !value);
+      }
+    };
+    window.addEventListener("keydown", onShortcut);
+    return () => window.removeEventListener("keydown", onShortcut);
+  }, []);
+  useEffect(() => {
     document.documentElement.dataset.nnMotion = reducedMotion ? "reduced" : "full";
     return () => { delete document.documentElement.dataset.nnMotion; };
   }, [reducedMotion]);
