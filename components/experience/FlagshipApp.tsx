@@ -2,11 +2,15 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowDown, ArrowRight, ArrowUpRight, Check, X } from "lucide-react";
 import { useBag } from "@/lib/bag/BagProvider";
 import type { Product } from "@/lib/catalog/types";
-import { NNSpatialShowroom } from "@/components/showroom/NNSpatialShowroom";
+const NNSpatialShowroom = dynamic(
+  () => import("@/components/showroom/NNSpatialShowroom").then((module) => module.NNSpatialShowroom),
+  { ssr: false, loading: () => <div className="nn-spatial-loading"><span>NN</span><p>Preparing the flagship house…</p></div> },
+);
 
 const editorialImages = [
   "https://images.unsplash.com/photo-1618354691373-d851c5c3a990?auto=format&fit=crop&w=1000&q=85",
