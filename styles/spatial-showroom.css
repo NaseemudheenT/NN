@@ -1,0 +1,63 @@
+
+/* NN spatial flagship showroom — procedural 3D architecture with a persistent editorial UI. */
+.nn-spatial { position: relative; height: 700svh; background: #bcb3a5; color: #f7f4ed; }
+.nn-spatial__sticky { position: sticky; top: 0; height: 100svh; min-height: 620px; overflow: hidden; isolation: isolate; background: #bcb3a5; }
+.nn-spatial__sticky canvas { position: absolute !important; inset: 0; width: 100% !important; height: 100% !important; filter: brightness(var(--nn-showroom-brightness, 1)); }
+.nn-spatial__grain { position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: .1; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.25'/%3E%3C/svg%3E"); mix-blend-mode: soft-light; }
+.nn-spatial__topline { position: absolute; z-index: 3; top: 92px; left: clamp(22px,4vw,64px); right: clamp(22px,4vw,64px); display: flex; justify-content: space-between; color: rgba(255,255,255,.78); font-size: 8px; letter-spacing: .2em; text-shadow: 0 2px 12px rgba(0,0,0,.2); }
+.nn-spatial__topline i { padding: 0 7px; font-style: normal; opacity: .55; }
+.nn-spatial__copy { position: absolute; z-index: 3; left: clamp(28px,9vw,140px); top: 50%; width: min(460px, 43vw); transform: translateY(-42%); text-shadow: 0 2px 20px rgba(0,0,0,.24); animation: nn-spatial-enter .65s cubic-bezier(.2,.8,.2,1) both; }
+.nn-spatial__copy h2 { margin: 18px 0 17px; font: 300 clamp(48px,6.2vw,88px)/.9 var(--nn-serif); letter-spacing: -.035em; }
+.nn-spatial__copy h2 em { font-weight: 300; }
+.nn-spatial__copy > p:not(.nn-eyebrow) { max-width: 340px; color: rgba(255,255,255,.82); font-size: 11px; line-height: 1.9; }
+.nn-spatial__action { display: inline-flex; align-items: center; gap: 13px; margin-top: 19px; padding: 13px 16px; border: 1px solid rgba(255,255,255,.52); border-radius: 999px; color: white; background: rgba(255,255,255,.13); backdrop-filter: blur(20px); box-shadow: inset 0 1px rgba(255,255,255,.24),0 10px 30px rgba(0,0,0,.12); font-size: 9px; letter-spacing: .13em; text-transform: uppercase; transition: background .25s, transform .25s; }
+.nn-spatial__action:hover { background: rgba(255,255,255,.23); transform: translateY(-2px); }
+.nn-spatial__rooms { position: absolute; z-index: 3; top: 50%; right: clamp(18px,4vw,62px); transform: translateY(-50%); display: grid; gap: 5px; }
+.nn-spatial__rooms button { display: grid; grid-template-columns: 23px 1fr; align-items: center; gap: 10px; width: 148px; padding: 10px 12px; border: 1px solid transparent; border-radius: 12px; color: rgba(255,255,255,.6); background: rgba(20,19,17,.12); text-align: left; backdrop-filter: blur(12px); transition: .25s; }
+.nn-spatial__rooms button span { font-size: 8px; opacity: .6; }
+.nn-spatial__rooms button b { font-size: 9px; font-weight: 500; }
+.nn-spatial__rooms button.is-active { color: white; border-color: rgba(255,255,255,.26); background: rgba(22,20,17,.32); box-shadow: inset 0 1px rgba(255,255,255,.16),0 8px 28px rgba(0,0,0,.1); }
+.nn-spatial__bottom { position: absolute; z-index: 3; left: clamp(22px,4vw,64px); right: clamp(22px,4vw,64px); bottom: 27px; display: flex; align-items: center; gap: 18px; color: rgba(255,255,255,.72); font-size: 8px; letter-spacing: .17em; }
+.nn-spatial__bottom > div { flex: 1; max-width: 160px; height: 1px; background: rgba(255,255,255,.28); }
+.nn-spatial__bottom > div i { display: block; height: 1px; background: #fff; transition: width .35s; }
+.nn-spatial__shop { position: absolute; z-index: 3; right: clamp(22px,4vw,64px); bottom: 72px; }
+.nn-spatial__shop a { display: flex; align-items: center; gap: 9px; padding: 12px 15px; border: 1px solid rgba(255,255,255,.35); border-radius: 999px; color: white; background: rgba(22,20,17,.24); backdrop-filter: blur(20px); font-size: 8px; letter-spacing: .14em; }
+.nn-spatial__hint { position: absolute; z-index: 3; left: 50%; bottom: 77px; transform: translateX(-50%); display: flex; align-items: center; gap: 7px; color: rgba(255,255,255,.62); font-size: 8px; letter-spacing: .06em; white-space: nowrap; }
+.nn-3d-wall-sign { display: grid; justify-items: center; color: #d4b47f; text-shadow: 0 0 20px rgba(212,180,127,.45); white-space: nowrap; }
+.nn-3d-wall-sign span { font: 400 36px var(--nn-serif); letter-spacing: -.12em; }
+.nn-3d-wall-sign small { margin-top: -3px; font: 500 6px var(--nn-sans); letter-spacing: .32em; }
+.nn-3d-room-label { padding: 10px 14px; border: 1px solid rgba(255,255,255,.3); color: #f7f4ed; background: rgba(20,18,16,.62); font: 500 8px var(--nn-sans); letter-spacing: .2em; text-align: center; white-space: nowrap; }
+.nn-3d-room-label span { font-size: 6px; opacity: .7; }
+.nn-3d-product-tag { display: grid; gap: 3px; min-width: 108px; padding: 9px 11px; border: 1px solid rgba(255,255,255,.34); border-radius: 10px; color: white; background: rgba(21,20,18,.76); backdrop-filter: blur(18px); box-shadow: 0 8px 24px rgba(0,0,0,.2); text-align: left; cursor: pointer; }
+.nn-3d-product-tag span { font: 400 14px var(--nn-serif); }
+.nn-3d-product-tag small { color: rgba(255,255,255,.62); font-size: 8px; }
+.nn-3d-product-tag b { display: flex; align-items: center; gap: 5px; margin-top: 4px; font-size: 7px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; }
+@keyframes nn-spatial-enter { from { opacity: 0; transform: translateY(calc(-42% + 16px)); filter: blur(7px); } to { opacity: 1; transform: translateY(-42%); filter: blur(0); } }
+@media (max-width: 760px) {
+  .nn-spatial { height: 700svh; }
+  .nn-spatial__sticky { min-height: 560px; }
+  .nn-spatial__topline { top: 76px; font-size: 7px; }
+  .nn-spatial__copy { top: 44%; left: 25px; width: min(78vw,390px); transform: translateY(-40%); }
+  .nn-spatial__copy h2 { font-size: clamp(44px,12vw,68px); }
+  .nn-spatial__copy > p:not(.nn-eyebrow) { max-width: 270px; font-size: 10px; }
+  .nn-spatial__rooms { top: auto; right: 18px; bottom: 115px; left: 18px; transform: none; display: flex; gap: 5px; overflow-x: auto; scrollbar-width: none; }
+  .nn-spatial__rooms button { display: flex; justify-content: center; width: auto; min-width: 38px; padding: 9px 11px; border-radius: 999px; }
+  .nn-spatial__rooms button b { display: none; }
+  .nn-spatial__bottom { bottom: 22px; gap: 10px; font-size: 7px; }
+  .nn-spatial__bottom > div { max-width: 80px; }
+  .nn-spatial__shop { right: 18px; bottom: 72px; }
+  .nn-spatial__shop a { padding: 10px 12px; font-size: 7px; }
+  .nn-spatial__hint { display: none; }
+  .nn-3d-product-tag { min-width: 88px; padding: 7px 8px; }
+  .nn-3d-product-tag span { font-size: 12px; }
+}
+@media (max-width: 420px) {
+  .nn-spatial__topline span:last-child { display: none; }
+  .nn-spatial__copy { top: 41%; }
+  .nn-spatial__rooms { bottom: 108px; }
+  .nn-spatial__bottom > span:first-child { max-width: 150px; line-height: 1.5; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nn-spatial__copy { animation: none; }
+  .nn-spatial__action { transition: none; }
+}
