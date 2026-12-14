@@ -168,6 +168,7 @@ function ShowroomWorld({ progress, products, onSelect, phase }: { progress: Moti
       <directionalLight position={[-7, 10, 4]} intensity={warm ? 1.05 : 2.1} color={warm ? "#f2c98e" : "#fff0d9"} castShadow shadow-mapSize={[1024, 1024]} />
       <pointLight position={[0, 4, -25]} intensity={warm ? 3 : 1.2} color="#d6b47b" distance={20} />
       <Environment preset="apartment" />
+      <ExteriorEntry />
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.05, -24]} receiveShadow><planeGeometry args={[9, 66]} /><meshStandardMaterial color="#b6aa99" roughness={0.9} /></mesh>
       <mesh position={[-4.35, 2.5, -24]}><boxGeometry args={[0.22, 5, 66]} /><meshStandardMaterial color="#c7c0b5" roughness={0.92} /></mesh>
       <mesh position={[4.35, 2.5, -24]}><boxGeometry args={[0.22, 5, 66]} /><meshStandardMaterial color="#c7c0b5" roughness={0.92} /></mesh>
@@ -175,6 +176,8 @@ function ShowroomWorld({ progress, products, onSelect, phase }: { progress: Moti
       {ROOMS.map((room, index) => {
         const z = -index * 8.7 - 1.8;
         return <group key={room.id}>
+          <WindowBay side={-1} z={z - 3.8} />
+          <WindowBay side={1} z={z - 3.8} />
           <Arch position={[0, 0, z]} scale={1.2} />
           <mesh position={[-3.65, 2.3, z - 3.7]}><boxGeometry args={[0.08, 4.6, 0.08]} /><meshStandardMaterial color="#a99a85" /></mesh>
           <mesh position={[3.65, 2.3, z - 3.7]}><boxGeometry args={[0.08, 4.6, 0.08]} /><meshStandardMaterial color="#a99a85" /></mesh>
@@ -188,13 +191,17 @@ function ShowroomWorld({ progress, products, onSelect, phase }: { progress: Moti
         </Html>
         <mesh position={[0, 0.58, -0.1]} castShadow><boxGeometry args={[2.2, 1.05, 0.78]} /><meshStandardMaterial color="#4a3528" roughness={0.52} /></mesh>
         <mesh position={[0, 1.13, -0.1]}><boxGeometry args={[2.26, 0.08, 0.84]} /><meshStandardMaterial color="#b99b6a" metalness={0.68} roughness={0.32} /></mesh>
+        <mesh position={[0.82, 1.36, -0.12]}><boxGeometry args={[0.3, 0.14, 0.22]} /><meshStandardMaterial color="#20201e" roughness={0.38} /></mesh>
+        <mesh position={[0.82, 1.45, -0.12]}><boxGeometry args={[0.26, 0.16, 0.035]} /><meshStandardMaterial color="#a8aaa4" metalness={0.2} roughness={0.25} /></mesh>
+        <LoungeChair position={[-2.2, 0, 0.5]} />
+        <LoungeChair position={[2.2, 0, 0.5]} />
       </group>
       <group position={[0, 0, -10.5]}>
         <Rail products={shirts} position={[-1.25, 0, 0]} onSelect={onSelect} />
         <Mannequin position={[2.2, 0, -1.1]} />
       </group>
       <group position={[0, 0, -19.2]}>
-        <FoldedDisplay position={[0, 0, 0]} />\n        <mesh position={[0, 0.55, 0]} castShadow><boxGeometry args={[2.5, 0.9, 1.4]} /><meshStandardMaterial color="#654b37" roughness={0.62} /></mesh>
+        <FoldedDisplay position={[0, 0, 0]} />
         <Rail products={trousers} position={[0, 0, -1.7]} onSelect={onSelect} />
         <Mannequin position={[-2.5, 0, -0.7]} tone="#d6cbbb" />
       </group>
