@@ -164,7 +164,7 @@ function ShowroomWorld({ progress, products, onSelect, phase }: { progress: Moti
   const warm = phase === "evening" || phase === "night";
   const shirts = products.filter((product) => product.type === "shirt");
   const trousers = products.filter((product) => product.type === "trouser");
-  const featured = products.slice(0, 2);
+  
   useFrame((state, delta) => {
     const p = THREE.MathUtils.clamp(progress.get(), 0, 1);
     const z = THREE.MathUtils.lerp(13.5, -40.6, p);
@@ -226,8 +226,10 @@ function ShowroomWorld({ progress, products, onSelect, phase }: { progress: Moti
         <mesh position={[2.1, 1.4, -1]}><boxGeometry args={[1.5, 2.8, 0.08]} /><meshStandardMaterial color="#4b382b" roughness={0.7} /></mesh>
       </group>
       <group position={[0, 0, -36.5]}>
-        <Rail products={featured} position={[0, 0, 0]} onSelect={onSelect} />
-        <mesh position={[2.6, 1.2, -1.4]}><boxGeometry args={[1.2, 2.4, 0.08]} /><meshStandardMaterial color="#4b382b" roughness={0.68} /></mesh>
+        <Mannequin position={[-1.5, 0, 0]} />
+        <Mannequin position={[1.5, 0, -0.6]} tone="#d6cbbb" />
+        <mesh position={[0, 0.65, -2]}><boxGeometry args={[2.6, 1.25, 0.08]} /><meshStandardMaterial color="#4b382b" roughness={0.68} /></mesh>
+        <Html position={[0, 0.7, -1.9]} center transform distanceFactor={7}><div className="nn-3d-room-label">BOYS COLLECTION<br /><span>CATALOGUE PREVIEW</span></div></Html>
       </group>
       <group position={[0, 0, -45]}>
         <Arch position={[0, 0, -1]} scale={1.15} color="#b4a48e" />
@@ -270,7 +272,7 @@ export function NNSpatialShowroom({ products, onProductSelect, onRoom }: { produ
   return (
     <section className="nn-spatial" ref={sectionRef} id="journey" aria-label="Explore the NERO NOREN spatial showroom">
       <div className="nn-spatial__sticky">
-        <Canvas camera={{ position: [0, 1.7, 5.6], fov: 48 }} dpr={[1, 1.5]} shadows gl={{ antialias: true, alpha: false, powerPreference: "high-performance" }}>
+        <Canvas camera={{ position: [0, 1.7, 13.5], fov: 48 }} dpr={[1, 1.5]} shadows gl={{ antialias: true, alpha: false, powerPreference: "high-performance" }}>
           <ShowroomWorld progress={scrollYProgress} products={products} onSelect={onProductSelect} phase={phase} />
         </Canvas>
         <div className="nn-spatial__grain" />
