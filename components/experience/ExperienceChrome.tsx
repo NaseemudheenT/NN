@@ -1,11 +1,13 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight, ChevronRight, Command, Minus, Plus, Search, Settings2, Shirt, ShoppingBag, Sparkles, X } from "lucide-react";
+import { ArrowUpRight, ChevronRight, Command, Minus, Plus, Search, Settings2, Shirt, ShoppingBag, Sparkles, Sun, X } from "lucide-react";
 import { useBag } from "@/lib/bag/BagProvider";
 import type { Product } from "@/lib/catalog/types";
+import { useSoundscape } from "@/components/shell/SoundscapeProvider";
 
 const money = (minor: number) =>
   new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 }).format(minor / 100);
@@ -17,6 +19,23 @@ export function ExperienceChrome({ catalogue }: { catalogue: Product[] }) {
   const [search, setSearch] = useState("");
   const [quiet, setQuiet] = useState(false);
   const [roomTone, setRoomTone] = useState(true);
+  const [brightness, setBrightness] = useState(100);
+  const [activeRoom, setActiveRoom] = useState("The arrival");
+  const soundscape = useSoundscape();
+  const pathname = usePathname();
+
+  useEffect(() => {
+    const onRoomChange = (event: Event) => {
+      const detail = (event as CustomEvent<{ name?: string }>).detail;
+      if (detail?.name) setActiveRoom(detail.name);
+    };
+    window.addEventListener("nn:room-change", onRoomChange);
+    return () => window.removeEventListener("nn:room-change", onRoomChange);
+  }, []);
+
+  useEffect(() => {
+    document.documentElement.style.setProperty("--nn-showroom-brightness", String(brightness / 100));
+  }, [brightness]);
 
   const bagRows = useMemo(() => lines.map((line) => ({
     line,
@@ -45,10 +64,11 @@ export function ExperienceChrome({ catalogue }: { catalogue: Product[] }) {
           <motion.div className="nn-panel-scrim" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onMouseDown={(event) => { if (event.target === event.currentTarget) setCentreOpen(false); }}>
             <motion.aside className="nn-control-centre" initial={{ x: -420 }} animate={{ x: 0 }} exit={{ x: -420 }} transition={{ type: "spring", damping: 30, stiffness: 260 }} aria-label="NERO NOREN control centre">
               <div className="nn-control-centre__head"><div><p className="nn-eyebrow">NERO NOREN</p><h2>House control</h2></div><button className="nn-icon-button" onClick={() => setCentreOpen(false)} aria-label="Close control centre"><X size={18} /></button></div>
-              <div className="nn-control-island"><span className="nn-control-island__dot" /><span><b>THE HOUSE IS OPEN</b><small>Collection 001 · The Foundations</small></span><span className="nn-control-island__nn">NN</span></div>
-              <div className="nn-control-centre__section"><p className="nn-eyebrow">DISCOVER</p><div className="nn-control-links"><Link href="/collection" onClick={() => setCentreOpen(false)}><Shirt size={17} /><span>Collection<small>Explore the foundations</small></span><ArrowUpRight size={15} /></Link><Link href="/trial-room" onClick={() => setCentreOpen(false)}><Sparkles size={17} /><span>Fitting room<small>Find your measure</small></span><ArrowUpRight size={15} /></Link><Link href="/atelier" onClick={() => setCentreOpen(false)}><Settings2 size={17} /><span>The atelier<small>Our approach and services</small></span><ArrowUpRight size={15} /></Link></div></div>
+              <div className="nn-control-island"><span className="nn-control-island__dot" /><span><b>{pathname === "/" ? "LIVE · SHOWROOM" : "THE HOUSE IS OPEN"}</b><small>{pathname === "/" ? activeRoom + " · Collection 001" : "Collection 001 · The Foundations"}</small></span><span className="nn-control-island__nn">NN</span></div>
+              <div className="nn-control-centre__section"><p className="nn-eyebrow">DISCOVER</p><div className="nn-control-links"><Link href="/" onClick={() => setCentreOpen(false)}><Command size={17} /><span>Showroom<small>Enter the flagship house</small></span><ArrowUpRight size={15} /></Link><Link href="/collection" onClick={() => setCentreOpen(false)}><Shirt size={17} /><span>Collection<small>Explore the foundations</small></span><ArrowUpRight size={15} /></Link><Link href="/boys" onClick={() => setCentreOpen(false)}><Sparkles size={17} /><span>Boys<small>Discover the boys' collection</small></span><ArrowUpRight size={15} /></Link><Link href="/trial-room" onClick={() => setCentreOpen(false)}><Settings2 size={17} /><span>Fitting room<small>Find your measure</small></span><ArrowUpRight size={15} /></Link><Link href="/atelier" onClick={() => setCentreOpen(false)}><ArrowUpRight size={17} /><span>The atelier<small>Our approach and services</small></span><ArrowUpRight size={15} /></Link></div></div>
               <div className="nn-control-centre__section"><p className="nn-eyebrow">QUICK FIND</p><label className="nn-control-search"><Search size={16} /><input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search the collection" /><kbd>⌘ K</kbd></label>{search && <div className="nn-control-results">{results.length ? results.map((product) => <Link key={product.handle} href={"/product/" + product.handle} onClick={() => setCentreOpen(false)}><span>{product.name}</span><small>{product.colour}</small><ArrowUpRight size={14} /></Link>) : <p>No matching pieces.</p>}</div>}</div>
-              <div className="nn-control-centre__section"><p className="nn-eyebrow">ATMOSPHERE</p><div className="nn-control-toggle"><span><b>Quiet interface</b><small>Reduce decorative motion</small></span><button aria-pressed={quiet} className={quiet ? "is-on" : ""} onClick={() => { setQuiet(!quiet); document.documentElement.dataset.quiet = String(!quiet); }}><i /></button></div><div className="nn-control-toggle"><span><b>Room atmosphere</b><small>Allow ambient transitions</small></span><button aria-pressed={roomTone} className={roomTone ? "is-on" : ""} onClick={() => { setRoomTone(!roomTone); document.documentElement.dataset.roomTone = String(!roomTone); }}><i /></button></div></div>
+              <div className="nn-control-centre__section"><p className="nn-eyebrow">ATMOSPHERE</p><div className="nn-control-toggle"><span><b>Quiet interface</b><small>Reduce decorative motion</small></span><button aria-pressed={quiet} className={quiet ? "is-on" : ""} onClick={() => { setQuiet(!quiet); document.documentElement.dataset.quiet = String(!quiet); }}><i /></button></div><div className="nn-control-toggle"><span><b>Room atmosphere</b><small>Allow ambient transitions</small></span><button aria-pressed={roomTone} className={roomTone ? "is-on" : ""} onClick={() => { setRoomTone(!roomTone); document.documentElement.dataset.roomTone = String(!roomTone); }}><i /></button><div className="nn-control-toggle"><span><b>Showroom sound</b><small>{soundscape.playing ? soundscape.name : soundscape.supported ? "Ambient sound is off" : "Audio is unavailable"}</small></span><button disabled={!soundscape.supported} aria-pressed={soundscape.playing} className={soundscape.playing ? "is-on" : ""} onClick={soundscape.toggle}><i /></button></div><label className="nn-control-brightness"><span><Sun size={14} /> Showroom brightness <output>{brightness}%</output></span><input type="range" min="65" max="120" value={brightness} onChange={(event) => setBrightness(Number(event.target.value))} /></label>
+              </div></div>
               <div className="nn-control-centre__bottom"><span>CRAFTED FOR WHAT COMES NEXT</span><span>VER. 001</span></div>
             </motion.aside>
           </motion.div>
