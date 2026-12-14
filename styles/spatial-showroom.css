@@ -61,3 +61,17 @@
   .nn-spatial__copy { animation: none; }
   .nn-spatial__action { transition: none; }
 }
+
+
+/* Refined liquid-glass surfaces for the global control centre. */
+.nn-control-centre { background: rgba(18,18,17,.82); box-shadow: 18px 0 70px rgba(0,0,0,.28),inset -1px 0 rgba(255,255,255,.12); }
+.nn-control-island { border-radius: 22px; background: linear-gradient(145deg,rgba(255,255,255,.16),rgba(255,255,255,.045)); box-shadow: inset 0 1px rgba(255,255,255,.2),0 16px 40px rgba(0,0,0,.24); }
+.nn-control-links a { border: 1px solid transparent; background: linear-gradient(135deg,rgba(255,255,255,.035),rgba(255,255,255,.012)); }
+.nn-control-links a:hover { border-color: rgba(255,255,255,.15); background: rgba(255,255,255,.09); }
+.nn-control-search { border-radius: 14px; background: linear-gradient(145deg,rgba(255,255,255,.1),rgba(255,255,255,.035)); box-shadow: inset 0 1px rgba(255,255,255,.1); }
+.nn-control-toggle { padding: 12px 13px; margin-top: 5px; border: 1px solid rgba(255,255,255,.09); border-radius: 13px; background: rgba(255,255,255,.035); }
+.nn-control-brightness { display: block; margin-top: 10px; padding: 13px; border: 1px solid rgba(255,255,255,.1); border-radius: 13px; background: linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.025)); }
+.nn-control-brightness > span { display: flex; align-items: center; gap: 8px; color: rgba(255,255,255,.78); font-size: 10px; }
+.nn-control-brightness output { margin-left: auto; color: rgba(255,255,255,.55); font-variant-numeric: tabular-nums; }
+.nn-control-brightness input { width: 100%; margin: 13px 0 0; accent-color: #c8ad82; cursor: pointer; }
+.nn-control-toggle button:disabled { opacity: .35; cursor: not-allowed; }
