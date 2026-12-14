@@ -1,74 +1,16 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import { useMemo, useState } from "react";
 import Link from "next/link";
-import { AnimatePresence, motion, useMotionValueEvent, useScroll, useTransform } from "framer-motion";
+import dynamic from "next/dynamic";
+import { AnimatePresence, motion } from "framer-motion";
 import { ArrowDown, ArrowRight, ArrowUpRight, Check, X } from "lucide-react";
 import { useBag } from "@/lib/bag/BagProvider";
 import type { Product } from "@/lib/catalog/types";
-
-const rooms = [
-  {
-    id: "arrival",
-    label: "The arrival",
-    index: "01",
-    eyebrow: "NERO NOREN · THE FLAGSHIP HOUSE",
-    title: "A different way\nto experience style.",
-    copy: "A considered world of modern menswear. Enter the house, move through its rooms, and discover the pieces that stay with you.",
-    image: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=2400&q=90",
-    action: "Enter the house",
-  },
-  {
-    id: "reception",
-    label: "Reception",
-    index: "02",
-    eyebrow: "THE HOUSE · RECEPTION",
-    title: "Welcome to\na quieter space.",
-    copy: "Warm stone, natural textures and a little room to slow down. Your visit begins here.",
-    image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=2400&q=90",
-    action: "Explore the house",
-  },
-  {
-    id: "shirts",
-    label: "Shirting room",
-    index: "03",
-    eyebrow: "ROOM 01 · SHIRTING",
-    title: "The everyday,\nconsidered.",
-    copy: "Oxford, poplin and fine stripes. Essential shirts, shaped by fabric, proportion and the details you notice over time.",
-    image: "https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=2400&q=90",
-    action: "Discover the shirts",
-  },
-  {
-    id: "trousers",
-    label: "Trouser room",
-    index: "04",
-    eyebrow: "ROOM 02 · TROUSER ROOM",
-    title: "A better\nfoundation.",
-    copy: "Clean lines and thoughtful proportions. Pieces designed to work naturally with the rest of your wardrobe.",
-    image: "https://images.unsplash.com/photo-1511174511562-5f7f18b874f8?auto=format&fit=crop&w=2400&q=90",
-    action: "Discover the trousers",
-  },
-  {
-    id: "boys",
-    label: "Boys collection",
-    index: "05",
-    eyebrow: "ROOM 03 · MEN & BOYS",
-    title: "Made for what\ncomes next.",
-    copy: "A considered start for the next generation. The same attention to detail, made for growing days.",
-    image: "https://images.unsplash.com/photo-1519238263530-99a5a2b6f7e4?auto=format&fit=crop&w=2400&q=90",
-    action: "Explore boys",
-  },
-  {
-    id: "fitting",
-    label: "Fitting room",
-    index: "06",
-    eyebrow: "THE HOUSE · PRIVATE FITTING",
-    title: "Find your\nown measure.",
-    copy: "Explore fit notes, measurements and size guidance. Take your time and choose with confidence.",
-    image: "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=2400&q=90",
-    action: "Enter the fitting room",
-  },
-];
+const NNSpatialShowroom = dynamic(
+  () => import("@/components/showroom/NNSpatialShowroom").then((module) => module.NNSpatialShowroom),
+  { ssr: false, loading: () => <div className="nn-spatial-loading"><span>NN</span><p>Preparing the flagship house…</p></div> },
+);
 
 const editorialImages = [
   "https://images.unsplash.com/photo-1618354691373-d851c5c3a990?auto=format&fit=crop&w=1000&q=85",
@@ -79,69 +21,6 @@ const editorialImages = [
 
 const money = (minor: number) =>
   new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 }).format(minor / 100);
-
-function Walkthrough({ onRoom }: { onRoom: (id: string) => void }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [active, setActive] = useState(0);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
-  const opacity0 = useTransform(scrollYProgress, [0, .08, .17], [1, 1, 0]);
-  const opacity1 = useTransform(scrollYProgress, [.08, .17, .32, .38], [0, 1, 1, 0]);
-  const opacity2 = useTransform(scrollYProgress, [.25, .34, .49, .55], [0, 1, 1, 0]);
-  const opacity3 = useTransform(scrollYProgress, [.42, .51, .66, .72], [0, 1, 1, 0]);
-  const opacity4 = useTransform(scrollYProgress, [.59, .68, .83, .89], [0, 1, 1, 0]);
-  const opacity5 = useTransform(scrollYProgress, [.76, .85, 1], [0, 1, 1]);
-  const ranges = [opacity0, opacity1, opacity2, opacity3, opacity4, opacity5];
-  useMotionValueEvent(scrollYProgress, "change", (value) => {
-    setActive(Math.min(rooms.length - 1, Math.floor(value * rooms.length)));
-  });
-  const jump = (index: number) => {
-    if (!ref.current) return;
-    const top = ref.current.getBoundingClientRect().top + window.scrollY + window.innerHeight * index;
-    window.scrollTo({ top, behavior: "smooth" });
-  };
-
-  return (
-    <section className="nn-journey" ref={ref} id="journey" aria-label="Walk through the NERO NOREN house">
-      <div className="nn-journey__stage">
-        {rooms.map((room, index) => (
-          <motion.div
-            className="nn-journey__scene"
-            key={room.id}
-            style={{ opacity: ranges[index], backgroundImage: "url(" + room.image + ")" }}
-            aria-hidden="true"
-          />
-        ))}
-        <div className="nn-journey__veil" />
-        <div className="nn-journey__frame">
-          <div className="nn-journey__meta"><span>NERO NOREN</span><span>THE FLAGSHIP HOUSE · 001</span></div>
-          <AnimatePresence mode="wait">
-            <motion.div className="nn-journey__copy" key={rooms[active].id} initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} transition={{ duration: .55, ease: [.22, 1, .36, 1] }}>
-              <p className="nn-eyebrow">{rooms[active].eyebrow}</p>
-              <h2>{rooms[active].title.split("\n").map((line) => <span key={line}>{line}</span>)}</h2>
-              <p className="nn-journey__description">{rooms[active].copy}</p>
-              <button className="nn-glass-action" onClick={() => onRoom(rooms[active].id)}>
-                {rooms[active].action}<ArrowUpRight size={16} />
-              </button>
-            </motion.div>
-          </AnimatePresence>
-          <nav className="nn-journey__rail" aria-label="Showroom rooms">
-            {rooms.map((room, index) => (
-              <button key={room.id} className={active === index ? "is-active" : ""} onClick={() => jump(index)} aria-current={active === index ? "step" : undefined}>
-                <span>{room.index}</span><b>{room.label}</b>
-              </button>
-            ))}
-          </nav>
-          <div className="nn-journey__footer">
-            <span>SCROLL TO MOVE THROUGH THE HOUSE</span>
-            <span>{String(active + 1).padStart(2, "0")} / 06</span>
-            <div className="nn-journey__progress"><i style={{ width: ((active + 1) / rooms.length) * 100 + "%" }} /></div>
-          </div>
-        </div>
-      </div>
-      <div className="nn-journey__steps">{rooms.map((room) => <div key={room.id} aria-hidden="true" />)}</div>
-    </section>
-  );
-}
 
 function ProductDetail({ product, onClose }: { product: Product; onClose: () => void }) {
   const [size, setSize] = useState(product.variants.find((v) => v.available)?.size ?? product.variants[0]?.size ?? "M");
@@ -201,7 +80,7 @@ export function FlagshipApp({ products }: { products: Product[] }) {
         <div className="nn-hero__bottom"><span>COLLECTION 001 — THE FOUNDATIONS</span><span>CRAFTED FOR WHAT COMES NEXT</span><span>SCROLL TO EXPLORE</span></div>
       </section>
 
-      <Walkthrough onRoom={handleRoom} />
+      <NNSpatialShowroom products={products} onProductSelect={setSelected} onRoom={handleRoom} />
 
       <section className="nn-collection" id="collection">
         <div className="nn-section-heading">
