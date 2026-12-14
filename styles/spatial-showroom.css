@@ -79,3 +79,8 @@
 
 .nn-3d-exterior-sign span { font-size: 48px; }
 .nn-3d-floor-mark { color: #30271d; font: 500 24px var(--nn-serif); letter-spacing: -.14em; }
+
+
+.nn-spatial-loading { min-height: 100svh; display: grid; place-content: center; justify-items: center; gap: 12px; color: #f3eee4; background: radial-gradient(circle at 50% 38%,#665a4a,#211d19 72%); }
+.nn-spatial-loading span { font: 400 58px var(--nn-serif); letter-spacing: -.12em; }
+.nn-spatial-loading p { font-size: 9px; letter-spacing: .2em; text-transform: uppercase; opacity: .7; }
