@@ -8,69 +8,6 @@ import { useBag } from "@/lib/bag/BagProvider";
 import type { Product } from "@/lib/catalog/types";
 import { NNSpatialShowroom } from "@/components/showroom/NNSpatialShowroom";
 
-const rooms = [
-  {
-    id: "arrival",
-    label: "The arrival",
-    index: "01",
-    eyebrow: "NERO NOREN · THE FLAGSHIP HOUSE",
-    title: "A different way\nto experience style.",
-    copy: "A considered world of modern menswear. Enter the house, move through its rooms, and discover the pieces that stay with you.",
-    image: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=2400&q=90",
-    action: "Enter the house",
-  },
-  {
-    id: "reception",
-    label: "Reception",
-    index: "02",
-    eyebrow: "THE HOUSE · RECEPTION",
-    title: "Welcome to\na quieter space.",
-    copy: "Warm stone, natural textures and a little room to slow down. Your visit begins here.",
-    image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=2400&q=90",
-    action: "Explore the house",
-  },
-  {
-    id: "shirts",
-    label: "Shirting room",
-    index: "03",
-    eyebrow: "ROOM 01 · SHIRTING",
-    title: "The everyday,\nconsidered.",
-    copy: "Oxford, poplin and fine stripes. Essential shirts, shaped by fabric, proportion and the details you notice over time.",
-    image: "https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=2400&q=90",
-    action: "Discover the shirts",
-  },
-  {
-    id: "trousers",
-    label: "Trouser room",
-    index: "04",
-    eyebrow: "ROOM 02 · TROUSER ROOM",
-    title: "A better\nfoundation.",
-    copy: "Clean lines and thoughtful proportions. Pieces designed to work naturally with the rest of your wardrobe.",
-    image: "https://images.unsplash.com/photo-1511174511562-5f7f18b874f8?auto=format&fit=crop&w=2400&q=90",
-    action: "Discover the trousers",
-  },
-  {
-    id: "boys",
-    label: "Boys collection",
-    index: "05",
-    eyebrow: "ROOM 03 · MEN & BOYS",
-    title: "Made for what\ncomes next.",
-    copy: "A considered start for the next generation. The same attention to detail, made for growing days.",
-    image: "https://images.unsplash.com/photo-1519238263530-99a5a2b6f7e4?auto=format&fit=crop&w=2400&q=90",
-    action: "Explore boys",
-  },
-  {
-    id: "fitting",
-    label: "Fitting room",
-    index: "06",
-    eyebrow: "THE HOUSE · PRIVATE FITTING",
-    title: "Find your\nown measure.",
-    copy: "Explore fit notes, measurements and size guidance. Take your time and choose with confidence.",
-    image: "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=2400&q=90",
-    action: "Enter the fitting room",
-  },
-];
-
 const editorialImages = [
   "https://images.unsplash.com/photo-1618354691373-d851c5c3a990?auto=format&fit=crop&w=1000&q=85",
   "https://images.unsplash.com/photo-1603252110481-7ba873bf42ab?auto=format&fit=crop&w=1000&q=85",
