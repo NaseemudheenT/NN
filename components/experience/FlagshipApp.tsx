@@ -1,11 +1,12 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import { useMemo, useState } from "react";
 import Link from "next/link";
-import { AnimatePresence, motion, useMotionValueEvent, useScroll, useTransform } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { ArrowDown, ArrowRight, ArrowUpRight, Check, X } from "lucide-react";
 import { useBag } from "@/lib/bag/BagProvider";
 import type { Product } from "@/lib/catalog/types";
+import { NNSpatialShowroom } from "@/components/showroom/NNSpatialShowroom";
 
 const rooms = [
   {
@@ -80,69 +81,6 @@ const editorialImages = [
 const money = (minor: number) =>
   new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 }).format(minor / 100);
 
-function Walkthrough({ onRoom }: { onRoom: (id: string) => void }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [active, setActive] = useState(0);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
-  const opacity0 = useTransform(scrollYProgress, [0, .08, .17], [1, 1, 0]);
-  const opacity1 = useTransform(scrollYProgress, [.08, .17, .32, .38], [0, 1, 1, 0]);
-  const opacity2 = useTransform(scrollYProgress, [.25, .34, .49, .55], [0, 1, 1, 0]);
-  const opacity3 = useTransform(scrollYProgress, [.42, .51, .66, .72], [0, 1, 1, 0]);
-  const opacity4 = useTransform(scrollYProgress, [.59, .68, .83, .89], [0, 1, 1, 0]);
-  const opacity5 = useTransform(scrollYProgress, [.76, .85, 1], [0, 1, 1]);
-  const ranges = [opacity0, opacity1, opacity2, opacity3, opacity4, opacity5];
-  useMotionValueEvent(scrollYProgress, "change", (value) => {
-    setActive(Math.min(rooms.length - 1, Math.floor(value * rooms.length)));
-  });
-  const jump = (index: number) => {
-    if (!ref.current) return;
-    const top = ref.current.getBoundingClientRect().top + window.scrollY + window.innerHeight * index;
-    window.scrollTo({ top, behavior: "smooth" });
-  };
-
-  return (
-    <section className="nn-journey" ref={ref} id="journey" aria-label="Walk through the NERO NOREN house">
-      <div className="nn-journey__stage">
-        {rooms.map((room, index) => (
-          <motion.div
-            className="nn-journey__scene"
-            key={room.id}
-            style={{ opacity: ranges[index], backgroundImage: "url(" + room.image + ")" }}
-            aria-hidden="true"
-          />
-        ))}
-        <div className="nn-journey__veil" />
-        <div className="nn-journey__frame">
-          <div className="nn-journey__meta"><span>NERO NOREN</span><span>THE FLAGSHIP HOUSE · 001</span></div>
-          <AnimatePresence mode="wait">
-            <motion.div className="nn-journey__copy" key={rooms[active].id} initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} transition={{ duration: .55, ease: [.22, 1, .36, 1] }}>
-              <p className="nn-eyebrow">{rooms[active].eyebrow}</p>
-              <h2>{rooms[active].title.split("\n").map((line) => <span key={line}>{line}</span>)}</h2>
-              <p className="nn-journey__description">{rooms[active].copy}</p>
-              <button className="nn-glass-action" onClick={() => onRoom(rooms[active].id)}>
-                {rooms[active].action}<ArrowUpRight size={16} />
-              </button>
-            </motion.div>
-          </AnimatePresence>
-          <nav className="nn-journey__rail" aria-label="Showroom rooms">
-            {rooms.map((room, index) => (
-              <button key={room.id} className={active === index ? "is-active" : ""} onClick={() => jump(index)} aria-current={active === index ? "step" : undefined}>
-                <span>{room.index}</span><b>{room.label}</b>
-              </button>
-            ))}
-          </nav>
-          <div className="nn-journey__footer">
-            <span>SCROLL TO MOVE THROUGH THE HOUSE</span>
-            <span>{String(active + 1).padStart(2, "0")} / 06</span>
-            <div className="nn-journey__progress"><i style={{ width: ((active + 1) / rooms.length) * 100 + "%" }} /></div>
-          </div>
-        </div>
-      </div>
-      <div className="nn-journey__steps">{rooms.map((room) => <div key={room.id} aria-hidden="true" />)}</div>
-    </section>
-  );
-}
-
 function ProductDetail({ product, onClose }: { product: Product; onClose: () => void }) {
   const [size, setSize] = useState(product.variants.find((v) => v.available)?.size ?? product.variants[0]?.size ?? "M");
   const [added, setAdded] = useState(false);
@@ -201,7 +139,7 @@ export function FlagshipApp({ products }: { products: Product[] }) {
         <div className="nn-hero__bottom"><span>COLLECTION 001 — THE FOUNDATIONS</span><span>CRAFTED FOR WHAT COMES NEXT</span><span>SCROLL TO EXPLORE</span></div>
       </section>
 
-      <Walkthrough onRoom={handleRoom} />
+      <NNSpatialShowroom products={products} onProductSelect={setSelected} onRoom={handleRoom} />
 
       <section className="nn-collection" id="collection">
         <div className="nn-section-heading">
