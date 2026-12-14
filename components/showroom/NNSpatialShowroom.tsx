@@ -3,13 +3,12 @@
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Environment, Html } from "@react-three/drei";
 import { useScroll, type MotionValue } from "framer-motion";
-import { ArrowDown, ArrowRight, ArrowUpRight, Expand, MoveUpRight, Shirt, ShoppingBag } from "lucide-react";
+import { ArrowUpRight, MoveUpRight, ShoppingBag } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import * as THREE from "three";
 import type { Product } from "@/lib/catalog/types";
 
-type RoomId = "arrival" | "reception" | "shirts" | "trousers" | "atelier" | "boys" | "fitting";
 type Room = { id: RoomId; number: string; name: string; subtitle: string; description: string; action: string };
 
 const ROOMS: Room[] = [
@@ -98,6 +97,53 @@ function Mannequin({ position, tone = "#e5dfd4" }: { position: [number, number, 
   );
 }
 
+
+function WindowBay({ side, z }: { side: -1 | 1; z: number }) {
+  return (
+    <group position={[side * 4.22, 0, z]} rotation={[0, side * Math.PI / 2, 0]}>
+      <mesh position={[0, 2.45, 0]}><planeGeometry args={[2.35, 2.9]} /><meshPhysicalMaterial color="#d9e3e5" transparent opacity={0.22} roughness={0.12} metalness={0.12} side={THREE.DoubleSide} /></mesh>
+      {[-1.2, 1.2].map((x) => <mesh key={x} position={[x, 2.45, 0.025]}><boxGeometry args={[0.055, 3.02, 0.08]} /><meshStandardMaterial color="#b99b6a" metalness={0.78} roughness={0.28} /></mesh>)}
+      {[-1.45, 0, 1.45].map((y) => <mesh key={y} position={[0, 2.45 + y, 0.025]}><boxGeometry args={[2.45, 0.055, 0.08]} /><meshStandardMaterial color="#b99b6a" metalness={0.78} roughness={0.28} /></mesh>)}
+    </group>
+  );
+}
+
+function LoungeChair({ position }: { position: [number, number, number] }) {
+  return (
+    <group position={position}>
+      <mesh position={[0, 0.58, 0]} castShadow><boxGeometry args={[1.35, 0.22, 0.9]} /><meshStandardMaterial color="#5b493b" roughness={0.9} /></mesh>
+      <mesh position={[0, 1.12, -0.34]} rotation={[-0.12, 0, 0]} castShadow><boxGeometry args={[1.35, 1.05, 0.2]} /><meshStandardMaterial color="#665342" roughness={0.9} /></mesh>
+      {[-0.52, 0.52].map((x) => <mesh key={x} position={[x, 0.28, 0]}><cylinderGeometry args={[0.035, 0.035, 0.55, 10]} /><meshStandardMaterial color="#b99b6a" metalness={0.65} roughness={0.34} /></mesh>)}
+    </group>
+  );
+}
+
+function FoldedDisplay({ position }: { position: [number, number, number] }) {
+  return (
+    <group position={position}>
+      <mesh position={[0, 0.62, 0]} castShadow><boxGeometry args={[2.1, 0.14, 1.15]} /><meshStandardMaterial color="#4a3528" roughness={0.62} /></mesh>
+      {Array.from({ length: 3 }).map((_, index) => <mesh key={index} position={[-0.48 + index * 0.48, 0.78 + (index % 2) * 0.06, 0]} castShadow><boxGeometry args={[0.42, 0.16, 0.82]} /><meshStandardMaterial color={["#e6dfd2", "#66695b", "#6c3434"][index]} roughness={0.88} /></mesh>)}
+      {[-0.82, 0.82].map((x) => <mesh key={x} position={[x, 0.28, 0]}><cylinderGeometry args={[0.035, 0.035, 0.55, 10]} /><meshStandardMaterial color="#b99b6a" metalness={0.62} roughness={0.35} /></mesh>)}
+    </group>
+  );
+}
+
+function ExteriorEntry() {
+  return (
+    <group position={[0, 0, 2.6]}>
+      <mesh position={[0, 4.45, 0]} castShadow><boxGeometry args={[8.6, 0.42, 0.55]} /><meshStandardMaterial color="#b7ad9f" roughness={0.86} /></mesh>
+      {[-3.35, -1.15, 1.15, 3.35].map((x) => <group key={x} position={[x, 0, 0]}>
+        <mesh position={[0, 2.1, 0]} castShadow><boxGeometry args={[0.34, 4.2, 0.55]} /><meshStandardMaterial color="#c7bdae" roughness={0.88} /></mesh>
+        <mesh position={[0, 4.22, 0]}><boxGeometry args={[0.56, 0.12, 0.72]} /><meshStandardMaterial color="#a98e68" metalness={0.38} roughness={0.48} /></mesh>
+      </group>)}
+      <mesh position={[0, 4.92, -0.08]}><boxGeometry args={[3.8, 0.08, 0.12]} /><meshStandardMaterial color="#b99b6a" emissive="#8c7047" emissiveIntensity={0.35} metalness={0.7} roughness={0.3} /></mesh>
+      <Html position={[0, 5.35, 0.12]} center transform distanceFactor={9}><div className="nn-3d-wall-sign nn-3d-exterior-sign"><span>NN</span><small>NERO NOREN</small></div></Html>
+      <mesh position={[0, 0.02, 0.2]} rotation={[-Math.PI / 2, 0, 0]}><circleGeometry args={[0.92, 48]} /><meshStandardMaterial color="#b99b6a" metalness={0.58} roughness={0.38} /></mesh>
+      <Html position={[0, 0.04, 0.2]} rotation={[-Math.PI / 2, 0, 0]} center transform distanceFactor={6}><div className="nn-3d-floor-mark">NN</div></Html>
+    </group>
+  );
+}
+
 function ShowroomWorld({ progress, products, onSelect, phase }: { progress: MotionValue<number>; products: Product[]; onSelect: (product: Product) => void; phase: string }) {
   const cameraTarget = useRef(new THREE.Vector3(0, 1.7, 5.6));
   const lookTarget = useRef(new THREE.Vector3(0, 1.35, -4));
@@ -107,10 +153,10 @@ function ShowroomWorld({ progress, products, onSelect, phase }: { progress: Moti
   const featured = products.slice(0, 2);
   useFrame((state, delta) => {
     const p = THREE.MathUtils.clamp(progress.get(), 0, 1);
-    const z = THREE.MathUtils.lerp(5.6, -49, p);
+    const z = THREE.MathUtils.lerp(13.5, -49.5, p);
     const x = Math.sin(p * Math.PI * 2) * 0.42;
     cameraTarget.current.set(x, 1.68 + Math.sin(p * Math.PI) * 0.08, z);
-    lookTarget.current.set(-x * 0.25, 1.35, z - 5.2);
+    lookTarget.current.set(-x * 0.25, 1.45, z - 6.8);
     state.camera.position.lerp(cameraTarget.current, 1 - Math.exp(-delta * 2.5));
     state.camera.lookAt(lookTarget.current);
   });
@@ -148,7 +194,7 @@ function ShowroomWorld({ progress, products, onSelect, phase }: { progress: Moti
         <Mannequin position={[2.2, 0, -1.1]} />
       </group>
       <group position={[0, 0, -19.2]}>
-        <mesh position={[0, 0.55, 0]} castShadow><boxGeometry args={[2.5, 0.9, 1.4]} /><meshStandardMaterial color="#654b37" roughness={0.62} /></mesh>
+        <FoldedDisplay position={[0, 0, 0]} />\n        <mesh position={[0, 0.55, 0]} castShadow><boxGeometry args={[2.5, 0.9, 1.4]} /><meshStandardMaterial color="#654b37" roughness={0.62} /></mesh>
         <Rail products={trousers} position={[0, 0, -1.7]} onSelect={onSelect} />
         <Mannequin position={[-2.5, 0, -0.7]} tone="#d6cbbb" />
       </group>
@@ -186,7 +232,7 @@ export function NNSpatialShowroom({ products, onProductSelect, onRoom }: { produ
 
   useEffect(() => {
     const unsubscribe = scrollYProgress.on("change", (value) => {
-      const next = Math.min(ROOMS.length - 1, Math.floor(value * ROOMS.length));
+      const next = Math.min(ROOMS.length - 1, Math.round(value * (ROOMS.length - 1)));
       setActiveIndex(next);
       window.dispatchEvent(new CustomEvent("nn:room-change", { detail: { name: ROOMS[next].name, number: ROOMS[next].number } }));
     });
@@ -196,7 +242,7 @@ export function NNSpatialShowroom({ products, onProductSelect, onRoom }: { produ
   const jumpTo = (index: number) => {
     const element = sectionRef.current;
     if (!element) return;
-    const top = element.getBoundingClientRect().top + window.scrollY + window.innerHeight * (index / ROOMS.length) * (ROOMS.length - 1);
+    const top = element.getBoundingClientRect().top + window.scrollY + window.innerHeight * index;
     window.scrollTo({ top, behavior: "smooth" });
   };
 
