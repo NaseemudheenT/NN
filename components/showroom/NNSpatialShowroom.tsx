@@ -130,7 +130,7 @@ function FoldedDisplay({ position }: { position: [number, number, number] }) {
 
 function ExteriorEntry() {
   return (
-    <group position={[0, 0, 2.6]}>
+    <group position={[0, 0, 8.3]}>
       <mesh position={[0, 4.45, 0]} castShadow><boxGeometry args={[8.6, 0.42, 0.55]} /><meshStandardMaterial color="#b7ad9f" roughness={0.86} /></mesh>
       {[-3.35, -1.15, 1.15, 3.35].map((x) => <group key={x} position={[x, 0, 0]}>
         <mesh position={[0, 2.1, 0]} castShadow><boxGeometry args={[0.34, 4.2, 0.55]} /><meshStandardMaterial color="#c7bdae" roughness={0.88} /></mesh>
@@ -144,6 +144,20 @@ function ExteriorEntry() {
   );
 }
 
+
+function PendantRail({ position }: { position: [number, number, number] }) {
+  return (
+    <group position={position}>
+      <mesh position={[0, 0, 0]}><cylinderGeometry args={[0.035, 0.035, 5.6, 12]} /><meshStandardMaterial color="#b99b6a" metalness={0.82} roughness={0.25} /></mesh>
+      {[-1.8, 0, 1.8].map((x) => <group key={x} position={[x, -0.05, 0]}>
+        <mesh position={[0, -0.52, 0]}><cylinderGeometry args={[0.012, 0.012, 0.92, 8]} /><meshStandardMaterial color="#4b4032" metalness={0.45} roughness={0.4} /></mesh>
+        <mesh position={[0, -1.02, 0]} rotation={[Math.PI, 0, 0]}><cylinderGeometry args={[0.18, 0.42, 0.24, 24, 1, true]} /><meshStandardMaterial color="#b99b6a" metalness={0.72} roughness={0.3} side={THREE.DoubleSide} /></mesh>
+        <pointLight position={[0, -1.1, 0]} intensity={1.1} distance={5} color="#f3d6a3" />
+      </group>)}
+    </group>
+  );
+}
+
 function ShowroomWorld({ progress, products, onSelect, phase }: { progress: MotionValue<number>; products: Product[]; onSelect: (product: Product) => void; phase: string }) {
   const cameraTarget = useRef(new THREE.Vector3(0, 1.7, 5.6));
   const lookTarget = useRef(new THREE.Vector3(0, 1.35, -4));
@@ -153,10 +167,10 @@ function ShowroomWorld({ progress, products, onSelect, phase }: { progress: Moti
   const featured = products.slice(0, 2);
   useFrame((state, delta) => {
     const p = THREE.MathUtils.clamp(progress.get(), 0, 1);
-    const z = THREE.MathUtils.lerp(13.5, -49.5, p);
+    const z = THREE.MathUtils.lerp(13.5, -40.6, p);
     const x = Math.sin(p * Math.PI * 2) * 0.42;
     cameraTarget.current.set(x, 1.68 + Math.sin(p * Math.PI) * 0.08, z);
-    lookTarget.current.set(-x * 0.25, 1.45, z - 6.8);
+    lookTarget.current.set(-x * 0.25, 1.45, z - 5.2);
     state.camera.position.lerp(cameraTarget.current, 1 - Math.exp(-delta * 2.5));
     state.camera.lookAt(lookTarget.current);
   });
@@ -168,12 +182,12 @@ function ShowroomWorld({ progress, products, onSelect, phase }: { progress: Moti
       <directionalLight position={[-7, 10, 4]} intensity={warm ? 1.05 : 2.1} color={warm ? "#f2c98e" : "#fff0d9"} castShadow shadow-mapSize={[1024, 1024]} />
       <pointLight position={[0, 4, -25]} intensity={warm ? 3 : 1.2} color="#d6b47b" distance={20} />
       <Environment preset="apartment" />
-      <ExteriorEntry />
+      <ExteriorEntry />\n      <PendantRail position={[0, 4.75, -14]} />\n      <PendantRail position={[0, 4.75, -31]} />
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.05, -24]} receiveShadow><planeGeometry args={[9, 66]} /><meshStandardMaterial color="#b6aa99" roughness={0.9} /></mesh>
       <mesh position={[-4.35, 2.5, -24]}><boxGeometry args={[0.22, 5, 66]} /><meshStandardMaterial color="#c7c0b5" roughness={0.92} /></mesh>
       <mesh position={[4.35, 2.5, -24]}><boxGeometry args={[0.22, 5, 66]} /><meshStandardMaterial color="#c7c0b5" roughness={0.92} /></mesh>
       <mesh position={[0, 5.05, -24]}><boxGeometry args={[8.8, 0.18, 66]} /><meshStandardMaterial color="#d8d1c6" roughness={0.92} /></mesh>
-      {ROOMS.map((room, index) => {
+      {ROOMS.slice(1).map((room, index) => {
         const z = -index * 8.7 - 1.8;
         return <group key={room.id}>
           <WindowBay side={-1} z={z - 3.8} />
