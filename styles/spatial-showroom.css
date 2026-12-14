@@ -75,3 +75,7 @@
 .nn-control-brightness output { margin-left: auto; color: rgba(255,255,255,.55); font-variant-numeric: tabular-nums; }
 .nn-control-brightness input { width: 100%; margin: 13px 0 0; accent-color: #c8ad82; cursor: pointer; }
 .nn-control-toggle button:disabled { opacity: .35; cursor: not-allowed; }
+
+
+.nn-3d-exterior-sign span { font-size: 48px; }
+.nn-3d-floor-mark { color: #30271d; font: 500 24px var(--nn-serif); letter-spacing: -.14em; }
